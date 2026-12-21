@@ -1,7 +1,7 @@
 import { GITHUB_REPO } from "../../config/site";
 import type { Loader } from "astro/loaders";
 
-interface GitHubRelease {
+type GitHubRelease = {
 	tag_name: string;
 	name: string | null;
 	body: string | null;
@@ -9,7 +9,7 @@ interface GitHubRelease {
 	published_at: string | null;
 	draft: boolean;
 	prerelease: boolean;
-}
+};
 
 function isPublishedRelease(release: GitHubRelease): release is GitHubRelease & { published_at: string } {
 	return !release.draft && release.published_at !== null;

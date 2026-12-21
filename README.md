@@ -19,7 +19,7 @@ The client entry point is `src/scripts/site-interactions.ts`. Keep DOM behavior 
 
 Entries come from two sources, merged and sorted newest first:
 
-1. **GitHub Releases** of `elarisbrowser/elaris` (set in `src/config/site.ts`), fetched at build time.
+1. **GitHub Releases** of `obliqueco/elaris` (set in `src/config/site.ts`), fetched at build time.
    Drafts are skipped. Publish a release and rebuild the site; nothing else to edit.
 2. **Manual entries**: add a Markdown file to `src/content/changelog/`, e.g. `0.2.0.md`:
 
@@ -54,7 +54,7 @@ jobs:
       - run: >
           curl -X POST -H "Authorization: Bearer ${{ secrets.LANDING_DISPATCH_TOKEN }}"
           -H "Accept: application/vnd.github+json"
-          https://api.github.com/repos/elarisbrowser/landing/dispatches
+          https://api.github.com/repos/obliqueco/landing/dispatches
           -d '{"event_type":"release-published"}'
 ```
 

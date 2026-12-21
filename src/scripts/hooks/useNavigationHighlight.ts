@@ -9,7 +9,7 @@ export function useNavigationHighlight() {
 	let previousLink: HTMLAnchorElement | null = null;
 	let highlightVisible = false;
 
-	function moveHighlightTo(link: HTMLAnchorElement) {
+	const moveHighlightTo = (link: HTMLAnchorElement) => {
 		if (previousLink === link) return;
 		previousLink = link;
 
@@ -38,7 +38,7 @@ export function useNavigationHighlight() {
 			duration: reducedMotion ? 0 : 0.42,
 			bounce: 0.1,
 		});
-	}
+	};
 
 	function resetHighlight() {
 		animate(highlight, { opacity: 0 }, { duration: 0.18 });

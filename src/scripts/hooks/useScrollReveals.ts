@@ -30,5 +30,5 @@ export function useScrollReveals() {
 		introObserver.disconnect();
 		observeReveals();
 	});
-	introObserver.observe(root, { attributeFilter: ["class"], attribute: true });
+	introObserver.observe(root, { attributeFilter: ["class"], attributes: true });
 }

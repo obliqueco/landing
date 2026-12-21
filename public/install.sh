@@ -8,6 +8,6 @@ cleanup() { rm -rf -- "$work"; }
 trap cleanup 0
 cd "$work"
 
-curl -fsS --proto '=https' 'https://raw.githubusercontent.com/elarisbrowser/elaris/d207a4dc50dacc6b354dfefdbc2bd21bf25d9c20/packaging/linux/install-elaris.sh' -o install.sh
+curl -fsS --proto '=https' 'https://raw.githubusercontent.com/obliqueco/elaris/d207a4dc50dacc6b354dfefdbc2bd21bf25d9c20/packaging/linux/install-elaris.sh' -o install.sh
 printf '%s  install.sh\n' '19a46c72dbeebfda1eebc1cfc8f750ccfc238f480a31ca4b5568e16b37ea43f0' | sha256sum -c -
 sh install.sh "$@"

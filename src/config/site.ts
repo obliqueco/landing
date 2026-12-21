@@ -1,4 +1,4 @@
-export const GITHUB_REPO = "elarisbrowser/elaris";
+export const GITHUB_REPO = "obliqueco/elaris";
 export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
 export const RELEASES_URL = `${GITHUB_URL}/releases`;
 export const CONTACT_EMAIL = "info@elarisbrowser.com";

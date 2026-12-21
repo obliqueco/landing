@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { loadDownloads, selectDownloads } from "../src/features/downloads/releases.ts";
 
-const repo = "https://github.com/elarisbrowser/elaris";
+const repo = "https://github.com/obliqueco/elaris";
 const suffixes = ["macos-arm64.dmg", "linux-x86_64.AppImage", "linux-aarch64.AppImage"];
 function release(version, overrides = {}) {
 	const names = suffixes.flatMap((suffix) => {
@@ -67,7 +67,7 @@ test("never mixes assets, variants, wrong links or half-uploaded installers", ()
 
 test("fetches only the public release list without a token", async () => {
 	const selected = await loadDownloads(async (url, options) => {
-		assert.equal(url, "https://api.github.com/repos/elarisbrowser/elaris/releases?per_page=100");
+		assert.equal(url, "https://api.github.com/repos/obliqueco/elaris/releases?per_page=100");
 		assert.deepEqual(options.headers, { Accept: "application/vnd.github+json" });
 		assert.equal(options.redirect, "error");
 		return Response.json([release("1.1.0")]);
