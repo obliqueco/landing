@@ -63,7 +63,8 @@ Optional: set `GITHUB_TOKEN` in the build environment to avoid GitHub API rate l
 ## Public downloads (`/downloads`)
 
 The static build reads the **public** Elaris GitHub Releases list without credentials and
-shows the newest complete immutable release in each channel (stable and public beta).
+shows the newest complete immutable release in each channel. Bare `0.x.y` versions and
+explicit `-beta.N` versions are public beta; bare `1.0.0` and later are stable.
 Each version must include the Apple Silicon DMG, x86-64 and ARM64 AppImages, and their
 matching `.sha256` files at the official versioned URLs. Drafts, alpha, canary, and
 incomplete releases have no download links. On API errors the page builds an unavailable
