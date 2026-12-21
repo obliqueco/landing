@@ -20,8 +20,8 @@ const { stable, beta, unavailable } = await loadDownloads();
 			{!stable && !beta && (
 				<section class="download-empty" aria-labelledby="download-status">
 					<h2 id="download-status">{unavailable ? "Downloads are temporarily unavailable" : "Public downloads aren’t available yet"}</h2>
-					<p>{unavailable ? "Try again later, or check the official GitHub release page." : "Elaris is still in private testing. Public builds will appear here when they’re ready."}</p>
-					<a href={unavailable ? RELEASES_URL : SITE_LINKS.alpha}>{unavailable ? "Open GitHub Releases" : "Learn about alpha access"}</a>
+					<p>{unavailable ? "Try again later, or check the official GitHub release page." : "Public builds will appear here once Elaris is released."}</p>
+					<a href={unavailable ? RELEASES_URL : SITE_LINKS.home}>{unavailable ? "Open GitHub Releases" : "See the countdown"}</a>
 				</section>
 			)}
 			{(stable || beta) && <p class="download-source">Installers are hosted on <a href={RELEASES_URL}>GitHub Releases</a>.</p>}

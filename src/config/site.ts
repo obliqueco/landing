@@ -7,10 +7,12 @@ export const SITE_NAME = "Elaris Browser";
 export const SITE_DESCRIPTION =
 	"Elaris is an independent, open-source web browser built on Ladybird, a web engine written from scratch.";
 
+/** Planned release time. The home page counts down to this. */
+export const RELEASE_AT = "2026-12-22T19:00:00Z";
+
 export const SITE_LINKS = {
 	home: "/",
 	about: "/#about",
-	alpha: "/alpha",
 	changelog: "/changelog",
 	downloads: "/downloads",
 	privacy: "/privacy",
@@ -33,7 +35,6 @@ export const FOOTER_CREDIT = "Built on Ladybird. Independent and open source.";
 export const FOOTER_TABS = [
 	{ label: "About", href: SITE_LINKS.about, path: "/about" },
 	{ label: "Downloads", href: SITE_LINKS.downloads, path: "/downloads" },
-	{ label: "Alpha", href: SITE_LINKS.alpha, path: "/alpha" },
 	{ label: "Changelog", href: SITE_LINKS.changelog, path: "/changelog" },
 	{ label: "GitHub", href: SITE_LINKS.github, path: `github.com/${GITHUB_REPO}`, external: true },
 	{ label: "X", href: SITE_LINKS.social, path: "x.com/theo_slat", external: true },

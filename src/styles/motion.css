@@ -16,14 +16,11 @@ html.js [data-reveal].is-visible { opacity: 1; filter: none; transform: none; }
 		animation-name: content-arrive-gentle;
 		animation-duration: 350ms;
 	}
-	.application > * { animation-name: content-arrive-gentle; }
-	.chip input:checked + span { animation: none; }
-	.reveal-row { transition: none; }
-	.application-success:not([hidden]) .success-check-draw { stroke-dashoffset: 0; animation: none; }
-	.hero-title, .hero .hero-cta, .browser-showcase, .hero-description {
+	.hero-title, .browser-showcase, .hero-countdown {
 		animation-duration: 500ms;
 		animation-name: content-arrive-gentle;
 	}
+	.countdown-done { animation-name: content-arrive-gentle; }
 }
 
 @keyframes content-arrive-gentle {

@@ -1,0 +1,13 @@
+---
+import { RELEASE_AT, SITE_LINKS } from "../config/site";
+---
+
+<section class="hero" aria-labelledby="hero-title" data-release-at={RELEASE_AT}>
+	<h1 class="visually-hidden" id="hero-title">The web you know, built on something new.</h1>
+	<div class="hero-countdown">
+		<div class="countdown" aria-hidden="true" data-before>
+			<span data-digit></span><span data-digit></span><i>:</i><span data-digit></span><span data-digit></span><i>:</i><span data-digit></span><span data-digit></span>
+		</div>
+		<a class="countdown-done" href={SITE_LINKS.downloads} data-after hidden>Get Elaris</a>
+	</div>
+</section>

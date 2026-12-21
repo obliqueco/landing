@@ -15,6 +15,11 @@ Astro site. `pnpm dev` to run, `pnpm build` to build.
 
 The client entry point is `src/scripts/site-interactions.ts`. Keep DOM behavior in a focused hook and call it from that entry point. Changelog fetch and display rules live with the changelog feature; collection schemas stay in `src/content.config.ts`.
 
+## Release countdown
+
+The home page counts down to `RELEASE_AT` in `src/config/site.ts`; change it there if the date moves.
+In development, `/?countdown=10` previews the last ten seconds.
+
 ## Changelog (`/changelog`)
 
 Entries come from two sources, merged and sorted newest first:

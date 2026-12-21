@@ -38,26 +38,22 @@ html.intro-running .brand-mark,
 html.intro-running .brand-mark span,
 html.intro-running .site-header nav a,
 html.intro-nav .hero-title,
-html.intro-nav .hero .hero-cta,
 html.intro-nav .browser-showcase,
-html.intro-nav .hero-description,
+html.intro-nav .hero-countdown,
 html.intro-running .hero-title,
-html.intro-running .hero .hero-cta,
 html.intro-running .browser-showcase,
-html.intro-running .hero-description { animation: none; }
+html.intro-running .hero-countdown { animation: none; }
 
 html.intro-running .site-header { background-color: transparent; backdrop-filter: none; }
 html.intro-running .brand-mark { background-color: transparent; }
 html.intro-running .brand-mark span,
 html.intro-running .site-header nav a,
 html.intro-nav .hero-title,
-html.intro-nav .hero .hero-cta,
 html.intro-nav .browser-showcase,
-html.intro-nav .hero-description,
+html.intro-nav .hero-countdown,
 html.intro-running .hero-title,
-html.intro-running .hero .hero-cta,
 html.intro-running .browser-showcase,
-html.intro-running .hero-description { opacity: 0; }
+html.intro-running .hero-countdown { opacity: 0; }
 html.intro-running .brand-mark img { opacity: 0; will-change: transform; }
 
 @keyframes header-arrive {

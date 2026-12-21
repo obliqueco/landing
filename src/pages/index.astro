@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ArrowIcon from "../components/ArrowIcon.astro";
+import Countdown from "../components/Countdown.astro";
 import FeatureGrid from "../components/FeatureGrid.astro";
 import { SITE_LINKS } from "../config/site";
 ---
@@ -11,13 +12,7 @@ import { SITE_LINKS } from "../config/site";
 	intro
 >
 	<main class="landing" id="top">
-			<section class="hero" aria-labelledby="hero-title">
-				<h1 class="hero-title" id="hero-title">The web you know, built on something new.</h1>
-				<p class="hero-description">Browse the web you know with Elaris, an independent, open-source browser built on Ladybird.</p>
-				<div class="hero-cta">
-					<a class="alpha-link" href={SITE_LINKS.alpha}>Join the Elaris alpha <ArrowIcon /></a>
-				</div>
-			</section>
+			<Countdown />
 			<div class="browser-showcase" aria-label="Elaris browser screenshot">
 				<img src="/brand/elaris-browser.png" alt="Elaris browser window showing its tab layout and a webpage." />
 			</div>
@@ -36,14 +31,6 @@ import { SITE_LINKS } from "../config/site";
 					<a class="pill-link" href={SITE_LINKS.github}>Elaris on GitHub <ArrowIcon /></a>
 					<a class="pill-link" href={SITE_LINKS.changelog}>Read Elaris release notes <ArrowIcon /></a>
 					</div>
-				</div>
-			</section>
-
-			<section class="cta" id="alpha" aria-labelledby="cta-title" data-reveal>
-				<h2 class="section-title" id="cta-title">Be first to try it.</h2>
-				<p>Alpha applications are open. Apply to get early access.</p>
-				<div class="cta-actions">
-					<a class="alpha-link" href={SITE_LINKS.alpha}>Apply for alpha <ArrowIcon /></a>
 				</div>
 			</section>
 		</main>
