@@ -6,7 +6,7 @@ const PLATFORMS = [
 	{ suffix: "linux-aarch64.AppImage", name: "Linux", architecture: "ARM64", format: "AppImage" },
 ] as const;
 
-const RELEASE_TAG = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-beta\.(0|[1-9]\d*))?$/;
+const RELEASE_TAG = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-beta\.([1-9]\d*))?$/;
 
 type Channel = "stable" | "beta";
 type Download = (typeof PLATFORMS)[number] & {
@@ -53,7 +53,7 @@ function readRelease(input: unknown): PublicRelease | null {
 	const match = RELEASE_TAG.exec(tag);
 	// JavaScript's $ can also match before a trailing newline.
 	if (!match || match[0] !== tag || !Array.isArray(rawAssets)) return null;
-	const beta = match[4] !== undefined;
+	const beta = match[1] === "0" || match[4] !== undefined;
 	if (input.prerelease !== beta) return null;
 
 	const assets = rawAssets.filter(isRecord);
@@ -79,10 +79,16 @@ function compareVersions(a: string, b: string): number {
 	const parts = (version: string) => version.split(/\.|-beta\./).map(BigInt);
 	const left = parts(a);
 	const right = parts(b);
-	for (let i = 0; i < left.length; i++) {
+	for (let i = 0; i < 3; i++) {
 		if (left[i] !== right[i]) return left[i] > right[i] ? 1 : -1;
 	}
-	return 0;
+	// An unqualified version sorts after any beta.N of the same version.
+	const aBeta = left[3];
+	const bBeta = right[3];
+	if (aBeta === bBeta) return 0;
+	if (aBeta === undefined) return 1;
+	if (bBeta === undefined) return -1;
+	return aBeta > bBeta ? 1 : -1;
 }
 
 export function selectDownloads(releases: unknown): Record<Channel, PublicRelease | null> {

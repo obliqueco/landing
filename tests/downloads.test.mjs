@@ -11,7 +11,7 @@ function release(version, overrides = {}) {
 	});
 	return {
 		tag_name: `v${version}`, draft: false, immutable: true,
-		prerelease: version.includes("-"), published_at: "2026-12-10T08:00:00Z",
+		prerelease: version.startsWith("0.") || version.includes("-"), published_at: "2026-12-10T08:00:00Z",
 		assets: names.map((name) => ({
 			name, state: "uploaded", size: name.endsWith(".sha256") ? 116 : 131_072,
 			browser_download_url: `${repo}/releases/download/v${version}/${name}`,
@@ -21,16 +21,30 @@ function release(version, overrides = {}) {
 
 test("selects the latest complete stable and beta by numeric version, independently", () => {
 	const selected = selectDownloads([
-		release("0.2.0-beta.9"), release("0.10.0"), release("0.9.0"), release("0.2.0-beta.10"),
+		release("0.2.0-beta.9"), release("1.10.0"), release("1.9.0"), release("0.2.0-beta.10"),
 	]);
-	assert.equal(selected.stable.version, "0.10.0");
+	assert.equal(selected.stable.version, "1.10.0");
 	assert.equal(selected.beta.version, "0.2.0-beta.10");
-	assert.equal(selected.stable.notesUrl, `${repo}/releases/tag/v0.10.0`);
+	assert.equal(selected.stable.notesUrl, `${repo}/releases/tag/v1.10.0`);
 	assert.equal(selected.beta.downloads.length, 3);
 	for (const download of selected.beta.downloads) {
 		assert.ok(download.url.endsWith(`Elaris-0.2.0-beta.10-${download.suffix}`));
 		assert.equal(download.checksumUrl, `${download.url}.sha256`);
 	}
+});
+
+test("bare pre-1.0 releases stay on beta and supersede beta.N", () => {
+	for (const candidates of [
+		[release("0.1.0-beta.10"), release("0.1.0")],
+		[release("0.1.0"), release("0.1.0-beta.10")],
+	]) {
+		const selected = selectDownloads(candidates);
+		assert.equal(selected.stable, null);
+		assert.equal(selected.beta.version, "0.1.0");
+	}
+	const selected = selectDownloads([release("0.1.0"), release("1.0.0")]);
+	assert.equal(selected.stable.version, "1.0.0");
+	assert.equal(selected.beta.version, "0.1.0");
 });
 
 test("rejects private, mutable, non-beta prereleases and inconsistent release metadata", () => {
@@ -40,7 +54,7 @@ test("rejects private, mutable, non-beta prereleases and inconsistent release me
 		release("0.3.0", { immutable: undefined }),
 		release("0.3.0", { published_at: null }),
 		release("0.3.0", { published_at: "invalid-date" }),
-		release("0.3.0", { prerelease: true }),
+		release("0.3.0", { prerelease: false }),
 		release("0.3.0-beta.1", { prerelease: false }),
 		release("0.3.0-alpha.1"),
 		release("0.3.0-canary.2"),
