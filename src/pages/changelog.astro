@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ArrowIcon from "../components/ArrowIcon.astro";
 import Icon from "../components/Icon.astro";
 import { RELEASES_URL, SITE_LINKS } from "../config/site";
 import { formatChangelogDate, mergeChangelogEntries, type ChangelogEntry } from "../features/changelog/entries";
@@ -33,26 +32,21 @@ const entries = mergeChangelogEntries(manual, releases);
 			{entries.map((entry, index) => {
 				const { Content } = entry;
 				return (
-					<article class="changelog-entry" id={`v${entry.version}`} data-reveal>
-						<header>
+					<article class:list={["changelog-entry", index === 0 && "is-latest"]} id={`v${entry.version}`} data-reveal>
+						<header class="changelog-cover">
+							<p class="changelog-meta">
+								<time datetime={entry.date.toISOString()}>{formatChangelogDate(entry.date)}</time>
+								{entry.prerelease && <span>Pre-release</span>}
+							</p>
 							<h2><a href={`#v${entry.version}`}>{entry.version}</a></h2>
-							<time datetime={entry.date.toISOString()}>{formatChangelogDate(entry.date)}</time>
-							{(index === 0 || entry.prerelease) && (
-								<p class="changelog-tags">
-									{index === 0 && <span class="changelog-tag is-latest">Latest</span>}
-									{entry.prerelease && <span class="changelog-tag">Pre-release</span>}
-								</p>
-							)}
-						</header>
-						<div class="changelog-body">
-							<div class="prose">
-								{entry.title && <p class="changelog-title">{entry.title}</p>}
-								{Content ? <Content /> : <Fragment set:html={entry.html ?? ""} />}
-							</div>
+							{entry.title && <p class="changelog-title">{entry.title}</p>}
 							<div class="changelog-actions">
-								{index === 0 && <a class="pill-link" href={SITE_LINKS.downloads}><Icon name="download" size={16} /> Download</a>}
-								{entry.url && <a class="pill-link" href={entry.url}><Icon name="brand-github" size={16} /> View on GitHub <ArrowIcon /></a>}
+								{index === 0 && <a class="pill-link is-primary" href={SITE_LINKS.downloads}><Icon name="download" size={18} /> Download</a>}
+								{entry.url && <a class="pill-link" href={entry.url}><Icon name="brand-github" size={18} /> View on GitHub</a>}
 							</div>
+						</header>
+						<div class="prose">
+							{Content ? <Content /> : <Fragment set:html={entry.html ?? ""} />}
 						</div>
 					</article>
 				);

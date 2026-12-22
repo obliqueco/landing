@@ -98,3 +98,21 @@ test("fetch or API errors never produce download links", async (t) => {
 		async () => Response.json({ message: "not a list" }),
 	]) assert.deepEqual(await loadDownloads(fetcher), { stable: null, beta: null, unavailable: true });
 });
+
+test("lists Linux packages only when their assets are valid", () => {
+	const candidate = release("0.4.0");
+	const add = (name, overrides = {}) => candidate.assets.push({
+		name, state: "uploaded", size: 1024,
+		browser_download_url: `${repo}/releases/download/v0.4.0/${name}`, ...overrides,
+	});
+	add("Elaris-0.4.0-linux-x86_64.deb");
+	add("Elaris-0.4.0-linux-x86_64.deb.sha256");
+	add("Elaris-0.4.0-linux-aarch64.rpm");
+	add("Elaris-0.4.0-linux-x86_64.rpm", { state: "new" });
+	add("Elaris-0.4.0-linux-aarch64.deb", { browser_download_url: "https://example.com/elaris.deb" });
+
+	const { packages } = selectDownloads([candidate]).beta;
+	assert.deepEqual(packages.map(({ architecture, format }) => [architecture, format]), [["x86-64", ".deb"], ["ARM64", ".rpm"]]);
+	assert.equal(packages[0].checksumUrl, `${packages[0].url}.sha256`);
+	assert.equal(packages[1].checksumUrl, undefined);
+});

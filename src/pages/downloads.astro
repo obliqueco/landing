@@ -3,17 +3,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { RELEASES_URL } from "../config/site";
 import ReleaseDownloads from "../features/downloads/ReleaseDownloads.astro";
 import InstallGuide from "../features/downloads/InstallGuide.astro";
+import PrimaryDownload from "../features/downloads/PrimaryDownload.astro";
 import { loadDownloads } from "../features/downloads/releases";
 
 const { stable, beta, unavailable } = await loadDownloads();
+const latest = stable ?? beta;
 ---
 
 <BaseLayout title="Downloads · Elaris Browser" description="Download the Elaris public beta for macOS and Linux.">
 	<main class="landing downloads-page" id="top">
 		<header class="changelog-intro">
 			<h1 class="hero-title">Download Elaris</h1>
-			<p>The public beta is available for macOS and Linux. No invitation required.</p>
+			<p>{stable ? "Free and open source, for macOS and Linux." : "Free and open source. It’s a public beta, so expect a few rough edges."}</p>
 		</header>
+
+		{latest && <PrimaryDownload release={latest} />}
 
 		<div class="release-list">
 			{stable && <ReleaseDownloads release={stable} />}
@@ -26,14 +30,14 @@ const { stable, beta, unavailable } = await loadDownloads();
 				</section>
 			)}
 		</div>
-		<InstallGuide version={(stable ?? beta)?.version} />
+		<InstallGuide version={latest?.version} />
 	</main>
 </BaseLayout>
 
 <style>
 	.downloads-page { width: min(calc(100% - 32px), 62rem); }
-	.release-list { display: grid; gap: 3rem; animation: content-arrive 650ms 220ms var(--ease-out) both; }
-	@media (prefers-reduced-motion: reduce) { .release-list { animation-name: content-arrive-gentle; } }
+	.release-list { display: grid; gap: 3rem; }
+	.changelog-intro { padding-bottom: 2.5rem; }
 	.download-empty { padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; background: var(--field-bg); }
 	.download-empty h2 { margin: 0; font-family: "Allo", sans-serif; font-size: clamp(1.35rem, 4vw, 1.9rem); font-weight: 450; }
 	.download-empty p { color: var(--muted); margin: 0.55rem 0 0.85rem; }

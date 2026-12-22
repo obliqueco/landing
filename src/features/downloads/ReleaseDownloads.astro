@@ -1,6 +1,7 @@
 ---
-import Icon from "../../components/Icon.astro";
 import ArrowIcon from "../../components/ArrowIcon.astro";
+import Icon from "../../components/Icon.astro";
+import { SITE_LINKS } from "../../config/site";
 import type { PublicRelease } from "./releases";
 
 interface Props {
@@ -8,77 +9,88 @@ interface Props {
 }
 
 const { release } = Astro.props;
-const channelLabel = release.channel === "stable" ? "Stable" : "Public beta";
-const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" });
-const publishedDate = date.format(new Date(release.publishedAt));
-const size = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1 });
+const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
+const size = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 });
+const suits: Record<string, string> = {
+	DMG: "Disk image",
+	AppImage: "Any distribution",
+	".deb": "Ubuntu and Debian",
+	".rpm": "Fedora",
+	".tar.gz": "Manual install",
+};
+const guide: Record<string, string> = { DMG: "macOS", AppImage: "AppImage", ".deb": "Ubuntu", ".rpm": "Fedora" };
+const systems = release.downloads.map((download) => ({
+	name: download.name,
+	architecture: download.architecture,
+	files: [download, ...release.packages.filter((file) => file.name === download.name && file.architecture === download.architecture)],
+}));
 ---
 
-<section class="release-downloads" aria-labelledby={`${release.channel}-title`}>
+<section aria-labelledby={`${release.channel}-title`} data-reveal>
 	<header>
-		<div>
-			<p class="release-channel">{channelLabel}</p>
-			<h2 id={`${release.channel}-title`}>Elaris {release.version}</h2>
-			{release.channel === "beta" && <p class="release-description">Try upcoming changes. Expect rough edges.</p>}
-		</div>
-		<div class="release-details">
-			<time datetime={release.publishedAt}>{publishedDate}</time>
-			<a href={release.notesUrl}>Release notes <ArrowIcon /></a>
-		</div>
+		<h2 id={`${release.channel}-title`}>All {release.version} downloads</h2>
+		<p>{release.channel === "stable" ? "Stable" : "Public beta"}, released <time datetime={release.publishedAt}>{date.format(new Date(release.publishedAt))}</time>. <a href={`${SITE_LINKS.changelog}#v${release.version}`}>See what’s new</a></p>
 	</header>
-	<ul>
-		{release.downloads.map((download) => (
-			<li data-platform={download.name}>
-				<Icon name={download.name === "macOS" ? "brand-apple" : "brand-linux"} size={34} stroke={1.5} />
-				<h3>{download.name}</h3>
-				<p class="architecture">{download.architecture}</p>
-				<a class="installer" href={download.url} aria-label={`Download Elaris ${release.version} for ${download.name}, ${download.architecture}`}>
-					<Icon name="download" size={18} /> Download
-				</a>
-				<div class="asset-details">
-					<span>{download.format}, {size.format(download.bytes / 1_048_576)} MiB</span>
-					<a href={download.checksumUrl} aria-label={`SHA-256 checksum for ${download.name}, ${download.architecture}`}>SHA-256</a>
+	<div class="systems">
+		{systems.map((system) => (
+			<div class="system">
+				<div class="name">
+					<Icon name={system.name === "macOS" ? "brand-apple" : "brand-linux"} size={28} stroke={1.5} />
+					<div><h3>{system.name}</h3><p>{system.architecture}</p></div>
 				</div>
-			</li>
+				<ul>
+					{system.files.map((file) => (
+						<li>
+							<a class="file" href={file.url} data-download={guide[file.format]} aria-label={`Download ${file.format} for ${system.name}, ${system.architecture}`}>
+								<strong>{file.format}</strong>
+								<span class="suits">{suits[file.format]}</span>
+								<span class="size">{size.format(file.bytes / 1_048_576)} MiB</span>
+								<Icon name="download" size={18} />
+							</a>
+							{file.checksumUrl && <a class="checksum" href={file.checksumUrl} aria-label={`SHA-256 checksum for the ${system.architecture} ${file.format}`}>SHA-256</a>}
+						</li>
+					))}
+				</ul>
+			</div>
 		))}
-	</ul>
-	<a class="other-installers" href={release.notesUrl}>
-		<span>Other installers on GitHub <ArrowIcon /></span>
-		{release.linuxFormats.length > 0 && (
-			<span class="formats">Linux {release.linuxFormats.map((format) => <code>{format}</code>)}</span>
-		)}
-	</a>
+	</div>
+	<a class="github" href={release.notesUrl}>View this release on GitHub <ArrowIcon /></a>
 </section>
 
 <style>
-	header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; padding-inline: 0.5rem; }
-	h2, h3 { margin: 0; font-family: "Allo", sans-serif; font-weight: 450; letter-spacing: -0.02em; line-height: 1.1; }
-	h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); overflow-wrap: anywhere; }
-	h3 { margin-top: 2.75rem; font-size: 1.75rem; }
-	.release-channel { display: inline-block; margin: 0 0 0.6rem; border-radius: 999px; background: #e3e3fb; color: #4241a8; padding: 0.2rem 0.65rem; font-size: 0.8125rem; font-weight: 500; }
-	.release-description, .release-details, .asset-details { color: var(--muted); font-size: 0.875rem; }
-	.release-description { margin: 0.4rem 0 0; }
-	.release-details { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
-	.release-details a, .asset-details a { color: var(--ink); text-decoration: underline; text-decoration-color: #b4b5ae; text-underline-offset: 3px; }
-	.release-details a:hover, .asset-details a:hover { text-decoration-color: currentColor; }
-	.release-details a { display: inline-flex; align-items: center; gap: 0.25rem; }
-	ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
-	li { display: flex; flex-direction: column; min-width: 0; padding: 1.5rem; border-radius: var(--radius-card); background: var(--brand-pill); }
-	li > :global(.icon-slot) { align-self: flex-start; }
-	.architecture { margin: 0.35rem 0 1.5rem; color: var(--muted); }
-	.installer { display: flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 48px; margin-top: auto; border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 500; text-decoration: none; transition: background-color 180ms ease, color 180ms ease, transform 180ms var(--ease-out); }
-	.installer :global(svg) { transition: transform 260ms var(--ease-out); }
-	.installer:hover { background: #fff; }
-	.installer:hover :global(svg) { transform: translateY(2px); }
-	.installer:active { transform: scale(0.98); }
-	.installer:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-	.is-match .installer { background: var(--ink); color: var(--paper); }
-	.is-match .installer:hover { background: var(--muted); }
-	.asset-details { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem; margin-top: 1rem; }
-	.other-installers { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.625rem; margin-top: 1rem; padding: 1rem 0.5rem; color: var(--ink); font-size: 0.9375rem; font-weight: 500; text-decoration: none; }
-	.other-installers > span { display: inline-flex; align-items: center; gap: 0.4rem; }
-	.formats { color: var(--muted); font-size: 0.875rem; font-weight: 400; }
-	.formats code { padding: 0.2rem 0.45rem; border-radius: 6px; background: var(--brand-pill); font-size: 0.75rem; }
-	.other-installers:is(:hover, :focus-visible) > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
-	@media (max-width: 760px) { ul { grid-template-columns: minmax(0, 1fr); } h3 { margin-top: 1.25rem; } }
+	header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 1.5rem; }
+	h2, h3 { margin: 0; font-family: "Allo", sans-serif; font-weight: 450; letter-spacing: -0.02em; line-height: 1.15; }
+	h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); overflow-wrap: anywhere; }
+	h3 { font-size: 1.5rem; }
+	p { margin: 0; color: var(--muted); }
+	header a, .checksum { text-decoration: underline; text-decoration-color: #b4b5ae; text-underline-offset: 3px; }
+	header a { color: var(--ink); }
+	header a:hover, .checksum:hover { text-decoration-color: currentColor; }
+	.systems { padding: 0 clamp(1rem, 3vw, 2rem); border-radius: 30px; background: #fff; }
+	.system { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem 0; }
+	.system + .system { border-top: 1px solid var(--line); }
+	.name { display: flex; gap: 0.9rem; padding-top: 0.6rem; }
+	.name > :global(.icon-slot) { align-self: flex-start; }
+	.name p { margin-top: 0.15rem; }
+	ul { margin: 0; padding: 0; list-style: none; }
+	li { display: flex; align-items: center; gap: 0.75rem; }
+	.file { display: grid; flex: 1; grid-template-columns: 6rem minmax(0, 1fr) auto auto; align-items: center; gap: 1rem; min-height: 52px; padding: 0 1rem; border-radius: 14px; color: var(--ink); transition: background-color 160ms ease; }
+	.file:hover { background: var(--brand-pill); }
+	.file:focus-visible, .checksum:focus-visible, .github:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+	.file strong { font-weight: 600; }
+	.file :global(svg) { transition: transform 260ms var(--ease-out); }
+	.file:hover :global(svg) { transform: translateY(2px); }
+	.suits, .size { color: var(--muted); font-size: 0.9375rem; }
+	.size { font-variant-numeric: tabular-nums; }
+	.checksum { color: var(--muted); font-size: 0.8125rem; }
+	.github { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.25rem; color: var(--ink); font-weight: 500; }
+	.github:hover { text-decoration: underline; text-underline-offset: 3px; }
+	@media (max-width: 760px) {
+		.system { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+		.file { grid-template-columns: minmax(0, 1fr) auto auto; min-height: 60px; padding-inline: 0.5rem; column-gap: 0.75rem; row-gap: 0; }
+		.suits { grid-area: 2 / 1; align-self: start; }
+		.file strong { align-self: end; }
+		.size { grid-area: 1 / 2 / 3; }
+		.file :global(.icon-slot) { grid-area: 1 / 3 / 3; }
+	}
 </style>

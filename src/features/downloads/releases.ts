@@ -15,13 +15,25 @@ type Download = (typeof PLATFORMS)[number] & {
 	bytes: number;
 };
 
+const LINUX_PACKAGES = [".deb", ".rpm", ".tar.gz"] as const;
+
+/** Optional extra formats; unlike the main installers, a release is still complete without them. */
+interface LinuxPackage {
+	name: "Linux";
+	architecture: string;
+	format: (typeof LINUX_PACKAGES)[number];
+	url: string;
+	checksumUrl?: string;
+	bytes: number;
+}
+
 export interface PublicRelease {
 	version: string;
 	channel: Channel;
 	publishedAt: string;
 	notesUrl: string;
 	downloads: Download[];
-	linuxFormats: string[];
+	packages: LinuxPackage[];
 }
 
 type ReleaseRecord = Record<string, unknown>;
@@ -77,13 +89,17 @@ function readRelease(input: unknown): PublicRelease | null {
 		downloads.push({ ...platform, ...installer, checksumUrl: checksum.url });
 	}
 
-	const linuxFormats = [".deb", ".rpm", ".tar.gz"].filter((extension) =>
-		assets.some(({ name, state }) => state === "uploaded" && typeof name === "string" &&
-			name.startsWith(`Elaris-${version}-linux-`) && name.endsWith(extension))
+	const packages = [["x86_64", "x86-64"], ["aarch64", "ARM64"]].flatMap(([suffix, architecture]) =>
+		LINUX_PACKAGES.flatMap((format): LinuxPackage[] => {
+			const name = `Elaris-${version}-linux-${suffix}${format}`;
+			const file = findAsset(assets, tag, name);
+			if (!file) return [];
+			return [{ name: "Linux", architecture, format, ...file, checksumUrl: findAsset(assets, tag, `${name}.sha256`)?.url }];
+		})
 	);
 	return {
 		version, channel: beta ? "beta" : "stable", publishedAt,
-		notesUrl: `${RELEASES_URL}/tag/${tag}`, downloads, linuxFormats,
+		notesUrl: `${RELEASES_URL}/tag/${tag}`, downloads, packages,
 	};
 }
 

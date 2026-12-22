@@ -8,38 +8,61 @@ interface Props {
 }
 
 const { version } = Astro.props;
-const appImage = `Elaris-${version}-linux-$(uname -m).AppImage`;
+const file = (extension: string) => `Elaris-${version}-linux-$(uname -m)${extension}`;
+
 interface Step {
 	title: string;
 	body: string;
 	command?: string;
 }
 
-const guides: { platform: string; icon: string; requirements: string; steps: Step[]; verify?: string }[] = [
+const openFromMenu = { title: "Open Elaris", body: "You’ll find it in your applications menu." };
+const linuxNeeds = "Needs a 64-bit desktop with glibc 2.39 or newer and a Vulkan driver.";
+const guides: { platform: string; icon?: string; requirements: string; steps: Step[]; verify?: string }[] = [
 	{
 		platform: "macOS", icon: "brand-apple",
 		requirements: "Needs an Apple Silicon Mac with macOS 14.4 or newer.",
 		steps: [
-			{ title: "Open the DMG", body: "You’ll find it in your Downloads folder." },
+			{ title: "Open the DMG", body: "It’s in your Downloads folder." },
 			{ title: "Drag Elaris into Applications", body: "Then eject the disk image." },
 			{ title: "Open Elaris", body: "macOS may ask you to confirm the first launch." },
 		],
 		verify: version && `shasum -a 256 -c Elaris-${version}-macos-arm64.dmg.sha256`,
 	},
 	{
-		platform: "Linux", icon: "brand-linux",
-		requirements: "Needs a 64-bit desktop with glibc 2.39 or newer and a Vulkan driver.",
+		platform: "Ubuntu",
+		requirements: linuxNeeds,
 		steps: [
-			{ title: "Choose your build", body: "Check your processor type. Use ARM64 for aarch64.", command: "uname -m" },
-			{ title: "Make it executable", body: "Run this from your downloads folder.", command: version && `chmod +x "${appImage}"` },
-			{ title: "Open Elaris", body: "Start the AppImage from the same folder.", command: version && `"./${appImage}"` },
+			{ title: "Download the .deb", body: "Run uname -m if you’re not sure which one. Choose ARM64 for aarch64." },
+			{ title: "Install it", body: "Run this in your downloads folder.", command: version && `sudo apt install "./${file(".deb")}"` },
+			openFromMenu,
 		],
-		verify: version && `sha256sum -c "${appImage}.sha256"`,
+		verify: version && `sha256sum -c "${file(".deb")}.sha256"`,
+	},
+	{
+		platform: "Fedora",
+		requirements: linuxNeeds,
+		steps: [
+			{ title: "Download the .rpm", body: "Run uname -m if you’re not sure which one. Choose ARM64 for aarch64." },
+			{ title: "Install it", body: "Run this in your downloads folder.", command: version && `sudo dnf install "./${file(".rpm")}"` },
+			openFromMenu,
+		],
+		verify: version && `sha256sum -c "${file(".rpm")}.sha256"`,
+	},
+	{
+		platform: "AppImage",
+		requirements: linuxNeeds,
+		steps: [
+			{ title: "Download the AppImage", body: "Run uname -m if you’re not sure which one. Choose ARM64 for aarch64." },
+			{ title: "Make it executable", body: "Run this in your downloads folder.", command: version && `chmod +x "${file(".AppImage")}"` },
+			{ title: "Open Elaris", body: "Start it from the same folder.", command: version && `"./${file(".AppImage")}"` },
+		],
+		verify: version && `sha256sum -c "${file(".AppImage")}.sha256"`,
 	},
 ];
 ---
 
-<section class="install" aria-labelledby="install-title" data-reveal>
+<section class="install" id="install" aria-labelledby="install-title" data-reveal>
 	<div class="top">
 		<h2 class="section-title" id="install-title">Get set up</h2>
 		<fieldset>
@@ -47,7 +70,7 @@ const guides: { platform: string; icon: string; requirements: string; steps: Ste
 			{guides.map((guide, index) => (
 				<label>
 					<input type="radio" name="install-guide" value={guide.platform} checked={index === 0} />
-					<Icon name={guide.icon} size={18} />{guide.platform}
+					{guide.icon && <Icon name={guide.icon} size={18} />}{guide.platform}
 				</label>
 			))}
 		</fieldset>
@@ -57,8 +80,7 @@ const guides: { platform: string; icon: string; requirements: string; steps: Ste
 			<ol>
 				{guide.steps.map((step) => (
 					<li>
-						<h3>{step.title}</h3>
-						<p>{step.body}</p>
+						<div><h3>{step.title}</h3><p>{step.body}</p></div>
 						{step.command && <div class="command"><code>{step.command}</code><button type="button" data-copy={step.command} aria-label="Copy command"><Icon name="copy" size={16} /><Icon name="check" size={16} /></button></div>}
 					</li>
 				))}
@@ -85,7 +107,7 @@ const guides: { platform: string; icon: string; requirements: string; steps: Ste
 </section>
 
 <style>
-	.install { margin-top: var(--section-space); }
+	.install { margin-top: var(--section-space); scroll-margin-top: 7rem; }
 	.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; margin-bottom: 2.5rem; }
 	fieldset { display: flex; margin: 0; padding: 4px; border: 0; border-radius: 999px; background: var(--brand-pill); }
 	label { position: relative; display: flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0 1.1rem; border-radius: 999px; color: var(--muted); font-size: 0.9375rem; cursor: pointer; transition: background-color 220ms ease, color 220ms ease; }
@@ -95,13 +117,15 @@ const guides: { platform: string; icon: string; requirements: string; steps: Ste
 	input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 	.guide { display: none; }
 	.install:has([value="macOS"]:checked) [data-guide="macOS"],
-	.install:has([value="Linux"]:checked) [data-guide="Linux"] { display: block; }
-	ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
-	li { display: flex; flex-direction: column; min-width: 0; counter-increment: step; }
-	li::before { content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 1.1rem; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 0.9375rem; font-weight: 500; }
-	h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; }
-	p { margin: 0.4rem 0 0; color: var(--muted); line-height: 1.5; text-wrap: pretty; }
-	.command { display: flex; align-items: center; gap: 0.25rem; margin-top: 1rem; padding: 0.3rem 0.3rem 0.3rem 0.9rem; border-radius: 12px; background: var(--brand-pill); }
+	.install:has([value="Ubuntu"]:checked) [data-guide="Ubuntu"],
+	.install:has([value="Fedora"]:checked) [data-guide="Fedora"],
+	.install:has([value="AppImage"]:checked) [data-guide="AppImage"] { display: block; }
+	ol { display: grid; gap: 1.75rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+	li { display: grid; grid-template-columns: 34px minmax(0, 0.8fr) minmax(0, 1fr); align-items: center; gap: 0.75rem 1.25rem; counter-increment: step; }
+	li::before { content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 0.9375rem; font-weight: 500; }
+	h3 { margin: 0; font-size: 1.125rem; font-weight: 600; }
+	p { margin: 0.2rem 0 0; color: var(--muted); line-height: 1.5; text-wrap: pretty; }
+	.command { display: flex; align-items: center; gap: 0.25rem; min-width: 0; padding: 0.3rem 0.3rem 0.3rem 0.9rem; border-radius: 12px; background: var(--brand-pill); }
 	code { flex: 1; overflow-x: auto; padding: 0.35rem 0; font-size: 0.8125rem; white-space: nowrap; scrollbar-width: none; }
 	button { display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 9px; background: none; color: var(--muted); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
 	button:hover { background: var(--pill-hover); color: var(--ink); }
@@ -117,7 +141,7 @@ const guides: { platform: string; icon: string; requirements: string; steps: Ste
 	summary :global(.icon-slot) { transition: transform 300ms var(--ease-out); }
 	details[open] summary :global(.icon-slot) { transform: rotate(180deg); }
 	details p { max-width: 42rem; margin-top: 0.75rem; }
-	details .command { max-width: 42rem; }
+	details .command { max-width: 42rem; margin-top: 1rem; }
 	.feedback { display: flex; align-items: center; gap: 1.5rem; margin-top: var(--section-space); padding: clamp(1.5rem, 4vw, 2.25rem); border-radius: 30px; background: #e3e3fb; }
 	.feedback > div { flex: 1; }
 	.feedback h2 { margin: 0; font-family: "Allo", sans-serif; font-size: 1.625rem; font-weight: 450; letter-spacing: -0.02em; }
@@ -130,7 +154,10 @@ const guides: { platform: string; icon: string; requirements: string; steps: Ste
 		.guide li:nth-child(3) { animation-delay: 120ms; }
 	}
 	@media (max-width: 760px) {
-		ol { grid-template-columns: minmax(0, 1fr); }
+		li { grid-template-columns: 34px minmax(0, 1fr); align-items: start; }
+		.guide .command { grid-column: 2; }
+		details .command { grid-column: auto; }
+		label { padding-inline: 0.7rem; font-size: 0.875rem; }
 		.feedback { flex-direction: column; align-items: flex-start; }
 	}
 </style>

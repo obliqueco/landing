@@ -18,7 +18,7 @@
 .legal-body { display: grid; gap: 3rem; }
 .legal-body section { scroll-margin-top: 7rem; }
 .legal-body h2 { margin: 0 0 0.75rem; font-family: "Allo", sans-serif; font-size: 1.625rem; font-weight: 450; letter-spacing: -0.02em; }
-.legal-body p { margin: 0 0 0.9rem; color: var(--muted); font-size: 1.0625rem; line-height: 1.7; text-wrap: pretty; }
+.legal-body p { margin: 0 0 0.9rem; color: #3f413c; font-size: 1.125rem; line-height: 1.7; text-wrap: pretty; }
 .legal-body p:last-child { margin-bottom: 0; }
 .legal-body a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 

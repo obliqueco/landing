@@ -5,7 +5,7 @@ import { useFooterAddressBar } from "./hooks/useFooterAddressBar";
 import { useFooterNavigationVisibility } from "./hooks/useFooterNavigationVisibility";
 import { useIntroSequence } from "./hooks/useIntroSequence";
 import { useNavigationHighlight } from "./hooks/useNavigationHighlight";
-import { usePlatformMatch } from "./hooks/usePlatformMatch";
+import { useDownloads } from "./hooks/useDownloads";
 import { useScrollReveals } from "./hooks/useScrollReveals";
 import { useSectionIndex } from "./hooks/useSectionIndex";
 
@@ -16,6 +16,6 @@ useScrollReveals();
 useFooterNavigationVisibility();
 useFooterAddressBar();
 useFeatureDemos();
-usePlatformMatch();
+useDownloads();
 useCopyButtons();
 useSectionIndex();

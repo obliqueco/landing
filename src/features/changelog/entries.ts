@@ -14,8 +14,9 @@ export interface ChangelogEntry {
 
 export function mergeChangelogEntries(manual: ChangelogEntry[], releases: ChangelogEntry[]) {
 	const manualVersions = new Set(manual.map(({ version }) => version));
+	const releaseUrls = new Map(releases.map(({ version, url }) => [version, url]));
 	return [
-		...manual,
+		...manual.map((entry) => ({ ...entry, url: releaseUrls.get(entry.version) })),
 		...releases.filter(({ version }) => !manualVersions.has(version)),
 	].sort((a, b) => b.date.getTime() - a.date.getTime());
 }
