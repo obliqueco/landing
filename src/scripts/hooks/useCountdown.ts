@@ -32,22 +32,45 @@ export function useCountdown() {
 	if (!Number.isFinite(target)) return;
 
 	const cells = Array.from(hero.querySelectorAll<HTMLElement>("[data-digit]"));
+	const timer = hero.querySelector<HTMLElement>("[data-before]");
+	const content = hero.querySelector<HTMLElement>("[data-after]");
+	if (!timer || !content) return;
 	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 	let started = false;
 
+	const reveal = () => {
+		const height = timer.offsetHeight;
+		timer.hidden = true;
+		content.hidden = false;
+		if (started && !reducedMotion.matches) {
+			content.animate([{ height: `${height}px` }, { height: `${content.offsetHeight}px` }], ROLL);
+		}
+	};
+
 	const tick = () => {
 		const remaining = target - Date.now();
-		if (remaining <= 0) {
-			hero.querySelectorAll<HTMLElement>("[data-before]").forEach((element) => { element.hidden = true; });
-			hero.querySelectorAll<HTMLElement>("[data-after]").forEach((element) => { element.hidden = false; });
-			return;
-		}
+		if (remaining <= 0 && !started) return reveal();
 
-		const seconds = Math.ceil(remaining / 1000);
+		const seconds = Math.max(0, Math.ceil(remaining / 1000));
 		const digits = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
 			.map((value) => String(Math.min(value, 99)).padStart(2, "0"))
 			.join("");
 		cells.forEach((cell, index) => rollDigit(cell, digits[index], started && !reducedMotion.matches));
+		if (seconds === 0) {
+			if (!reducedMotion.matches) {
+				cells.forEach((cell, index) => cell.animate([
+					{ transform: "none" },
+					{ transform: "translateY(-0.09em) scale(1.08)", color: "#7964db" },
+					{ transform: "none" },
+				], { duration: 600, delay: 280 + index * 90, easing: "ease-in-out" }));
+				timer.animate([
+					{ opacity: 1, transform: "none", filter: "none" },
+					{ opacity: 0, transform: "scale(0.88)", filter: "blur(12px)" },
+				], { delay: 1500, duration: 400, fill: "forwards", easing: "ease-in" });
+			}
+			window.setTimeout(reveal, reducedMotion.matches ? 1200 : 1900);
+			return;
+		}
 		started = true;
 		window.setTimeout(tick, remaining % 1000 || 1000);
 	};

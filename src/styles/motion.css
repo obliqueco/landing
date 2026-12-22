@@ -20,7 +20,7 @@ html.js [data-reveal].is-visible { opacity: 1; filter: none; transform: none; }
 		animation-duration: 500ms;
 		animation-name: content-arrive-gentle;
 	}
-	.countdown-done { animation-name: content-arrive-gentle; }
+	.hero-content p, .hero-content a { animation-name: content-arrive-gentle; }
 }
 
 @keyframes content-arrive-gentle {

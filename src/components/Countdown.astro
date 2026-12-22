@@ -1,13 +1,17 @@
 ---
 import { RELEASE_AT, SITE_LINKS } from "../config/site";
+import ArrowIcon from "./ArrowIcon.astro";
 ---
 
 <section class="hero" aria-labelledby="hero-title" data-release-at={RELEASE_AT}>
-	<h1 class="visually-hidden" id="hero-title">The web you know, built on something new.</h1>
-	<div class="hero-countdown">
-		<div class="countdown" aria-hidden="true" data-before>
+	<div class="hero-countdown" data-before>
+		<div class="countdown" aria-hidden="true">
 			<span data-digit></span><span data-digit></span><i>:</i><span data-digit></span><span data-digit></span><i>:</i><span data-digit></span><span data-digit></span>
 		</div>
-		<a class="countdown-done" href={SITE_LINKS.downloads} data-after hidden>Get Elaris</a>
+	</div>
+	<div class="hero-content" data-after hidden>
+		<h1 class="hero-title" id="hero-title">The web you know, built on something new.</h1>
+		<p>Browse the web you know with Elaris, an independent, open-source browser built on Ladybird.</p>
+		<a class="pill-link" href={SITE_LINKS.downloads}>Download Elaris <ArrowIcon /></a>
 	</div>
 </section>

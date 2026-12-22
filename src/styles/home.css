@@ -58,14 +58,18 @@
 
 .countdown { display: flex; visibility: hidden; }
 .is-ready .countdown { visibility: visible; }
-.hero-countdown [hidden] { display: none; }
+.hero [hidden] { display: none; }
 /* Fixed cells keep the clock still while digits of different widths roll through. */
 .countdown > span { display: grid; justify-items: center; width: 0.62em; height: 1.1em; overflow: hidden; mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
 .countdown > span > span { grid-area: 1 / 1; }
 .countdown i { width: 0.3em; color: var(--line); font-style: normal; text-align: center; }
 
-.countdown-done { display: block; font-size: 0.75em; letter-spacing: -0.04em; border-radius: 0.15em; animation: text-arrive 900ms var(--ease-out) both; }
-.countdown-done:focus-visible { outline: 3px solid currentColor; outline-offset: 0.05em; }
+.hero-content p { max-width: 36rem; margin: 1.25rem auto 0; color: var(--muted); font-size: 1.125rem; line-height: 1.55; text-wrap: balance; }
+.hero-content .pill-link { margin-top: 2rem; min-height: 48px; padding-inline: 1.5rem; font-size: 1rem; background: var(--ink); color: var(--paper); }
+.hero-content .pill-link:hover { background: var(--muted); }
+.hero-content .pill-link:focus-visible { outline-color: var(--ink); }
+.hero-content p, .hero-content a { animation: text-arrive 650ms 160ms var(--ease-out) both; }
+.hero-content a { animation-delay: 260ms; }
 
 .icon-slot { display: inline-flex; flex: none; align-items: center; justify-content: center; }
 .icon-svg { display: block; width: 1em; height: 1em; }

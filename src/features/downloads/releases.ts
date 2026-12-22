@@ -21,6 +21,7 @@ export interface PublicRelease {
 	publishedAt: string;
 	notesUrl: string;
 	downloads: Download[];
+	linuxFormats: string[];
 }
 
 type ReleaseRecord = Record<string, unknown>;
@@ -74,9 +75,13 @@ function readRelease(input: unknown): PublicRelease | null {
 		downloads.push({ ...platform, ...installer, checksumUrl: checksum.url });
 	}
 
+	const linuxFormats = [".deb", ".rpm", ".tar.gz"].filter((extension) =>
+		assets.some(({ name, state }) => state === "uploaded" && typeof name === "string" &&
+			name.startsWith(`Elaris-${version}-linux-`) && name.endsWith(extension))
+	);
 	return {
 		version, channel: beta ? "beta" : "stable", publishedAt,
-		notesUrl: `${RELEASES_URL}/tag/${tag}`, downloads,
+		notesUrl: `${RELEASES_URL}/tag/${tag}`, downloads, linuxFormats,
 	};
 }
 

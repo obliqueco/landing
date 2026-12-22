@@ -24,7 +24,6 @@ const { stable, beta, unavailable } = await loadDownloads();
 					<a href={unavailable ? RELEASES_URL : SITE_LINKS.home}>{unavailable ? "Open GitHub Releases" : "See the countdown"}</a>
 				</section>
 			)}
-			{(stable || beta) && <p class="download-source">Installers are hosted on <a href={RELEASES_URL}>GitHub Releases</a>.</p>}
 		</div>
 	</main>
 </BaseLayout>
@@ -34,8 +33,6 @@ const { stable, beta, unavailable } = await loadDownloads();
 	.release-list { display: grid; gap: 1rem; }
 	.download-empty { padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center; background: var(--field-bg); }
 	.download-empty h2 { margin: 0; font-family: "Allo", sans-serif; font-size: clamp(1.35rem, 4vw, 1.9rem); font-weight: 450; }
-	.download-empty p, .download-source { color: var(--muted); }
-	.download-empty p { margin: 0.55rem 0 0.85rem; }
-	.download-source { margin: 0.25rem 0 0; text-align: center; font-size: 0.875rem; }
-	.download-empty a, .download-source a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+	.download-empty p { color: var(--muted); margin: 0.55rem 0 0.85rem; }
+	.download-empty a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 </style>

@@ -42,6 +42,12 @@ const size = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1 });
 			</li>
 		))}
 	</ul>
+	<a class="other-installers" href={release.notesUrl}>
+		<span>Other installers on GitHub <ArrowIcon /></span>
+		{release.linuxFormats.length > 0 && (
+			<span class="formats">Linux {release.linuxFormats.map((format) => <code>{format}</code>)}</span>
+		)}
+	</a>
 </section>
 
 <style>
@@ -63,4 +69,9 @@ const size = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1 });
 	.architecture { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.8rem; }
 	.download-format, .asset-details { font-size: 0.8rem; }
 	.asset-details { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem; padding: 0.45rem 0.75rem; border-top: 1px solid var(--line); }
+	.other-installers { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.625rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+	.other-installers > span { display: inline-flex; align-items: center; gap: 0.4rem; }
+	.formats { color: var(--muted); font-size: 0.8125rem; font-weight: 400; }
+	.formats code { padding: 0.2rem 0.45rem; border-radius: 6px; background: var(--brand-pill); font-size: 0.75rem; }
+	.other-installers:is(:hover, :focus-visible) > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
 </style>
