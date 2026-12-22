@@ -109,34 +109,12 @@
 	text-wrap: balance;
 }
 
-.feature-grid {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: clamp(1rem, 2vw, 1.75rem);
-	margin: clamp(2rem, 4vw, 3.5rem) 0 0;
-	padding: 0;
-	list-style: none;
-}
-
-.feature-card {
-	padding: clamp(1.5rem, 2.6vw, 2.25rem);
-	border-radius: var(--radius-card);
-	background: var(--brand-pill);
-}
-
-.feature-card h3 { margin: 2.75rem 0 0.875rem; font-family: "Allo", sans-serif; font-size: 1.75rem; font-weight: 450; letter-spacing: -0.02em; }
-.feature-card p, .engine-body p { margin: 0; color: var(--muted); font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty; }
-
-.engine {
-	display: grid;
-	grid-template-columns: 0.85fr 1.15fr;
-	gap: clamp(2rem, 5vw, 5rem);
-	padding-top: clamp(4rem, 7vw, 6rem);
-	border-top: 1px solid var(--line);
-}
-
-.engine-body p { max-width: 40rem; font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.45; }
-.engine-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.closing { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.closing .section-title { font-size: clamp(2.5rem, 5.5vw, 4.75rem); max-width: none; }
+.closing p { margin: 1.25rem 0 2rem; color: var(--muted); font-size: 1.125rem; }
+.closing .pill-link { min-height: 52px; padding-inline: 1.6rem; background: var(--ink); color: var(--paper); font-size: 1rem; }
+.closing .pill-link:hover { background: var(--muted); }
+.closing .pill-link:focus-visible { outline-color: var(--ink); }
 
 .pill-link {
 	min-height: 40px;
@@ -155,11 +133,6 @@
 .pill-link:hover { background: var(--pill-hover); }
 .pill-link:active { transform: scale(0.97); }
 .pill-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-
-@media (max-width: 860px) {
-	.feature-grid, .engine { grid-template-columns: 1fr; }
-	.feature-card h3 { margin-top: 1.5rem; }
-}
 
 @media (max-width: 760px) {
 	.landing { width: calc(100% - 40px); }

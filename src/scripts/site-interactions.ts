@@ -1,9 +1,13 @@
+import { useCopyButtons } from "./hooks/useCopyButtons";
 import { useCountdown } from "./hooks/useCountdown";
+import { useFeatureDemos } from "./hooks/useFeatureDemos";
 import { useFooterAddressBar } from "./hooks/useFooterAddressBar";
 import { useFooterNavigationVisibility } from "./hooks/useFooterNavigationVisibility";
 import { useIntroSequence } from "./hooks/useIntroSequence";
 import { useNavigationHighlight } from "./hooks/useNavigationHighlight";
+import { usePlatformMatch } from "./hooks/usePlatformMatch";
 import { useScrollReveals } from "./hooks/useScrollReveals";
+import { useSectionIndex } from "./hooks/useSectionIndex";
 
 useCountdown();
 useIntroSequence();
@@ -11,3 +15,7 @@ useNavigationHighlight();
 useScrollReveals();
 useFooterNavigationVisibility();
 useFooterAddressBar();
+useFeatureDemos();
+usePlatformMatch();
+useCopyButtons();
+useSectionIndex();

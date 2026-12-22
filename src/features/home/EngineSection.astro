@@ -1,0 +1,51 @@
+---
+import ArrowIcon from "../../components/ArrowIcon.astro";
+import { SITE_LINKS } from "../../config/site";
+
+const engines = [
+	{ name: "Blink", browsers: "Chrome, Edge, Brave, Arc" },
+	{ name: "WebKit", browsers: "Safari" },
+	{ name: "Gecko", browsers: "Firefox" },
+	{ name: "Ladybird", browsers: "Elaris", current: true },
+];
+---
+
+<section class="engine-panel" aria-labelledby="engine-title" data-reveal>
+	<div class="copy">
+		<h2 class="section-title" id="engine-title">Powered by Ladybird.</h2>
+		<p>Most browsers build on Chromium or WebKit. Elaris runs on Ladybird, an independent web engine written from scratch.</p>
+		<div class="links">
+			<a class="pill-link" href="https://ladybird.org">About Ladybird <ArrowIcon /></a>
+			<a class="pill-link" href={SITE_LINKS.github}>Elaris on GitHub <ArrowIcon /></a>
+		</div>
+	</div>
+	<dl>
+		{engines.map((engine, index) => (
+			<div class:list={["row", engine.current && "current"]} style={`--i:${index}`}>
+				<dt>{engine.name}</dt>
+				<dd>{engine.browsers}</dd>
+			</div>
+		))}
+	</dl>
+</section>
+
+<style>
+	.engine-panel { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 7vw, 6rem); max-width: 1100px; margin: var(--section-space) auto 0; padding: clamp(1.75rem, 5vw, 4rem); border-radius: 30px; background: var(--ink); color: var(--paper); }
+	.copy { display: flex; flex-direction: column; align-items: flex-start; }
+	.copy p { margin: 1.25rem 0 2rem; color: #b9bbb3; font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+	.links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
+	.links .pill-link { background: #353632; color: var(--paper); }
+	.links .pill-link:hover { background: #454641; }
+	dl { align-self: center; margin: 0; }
+	.row { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; color: #a5a79f; }
+	.row::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: #41423d; transform-origin: left; }
+	.current::after { background: #a9a8ff; }
+	dt { font-family: "Allo", sans-serif; font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -0.02em; }
+	dd { margin: 0; font-size: 0.9375rem; text-align: right; }
+	.current { color: #c5c4ff; }
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.js) .row::after { transform: scaleX(0); transition: transform 900ms calc(200ms + var(--i) * 110ms) var(--ease-out); }
+		:global(html.js) .is-visible .row::after { transform: none; }
+	}
+	@media (max-width: 800px) { .engine-panel { grid-template-columns: minmax(0, 1fr); } }
+</style>

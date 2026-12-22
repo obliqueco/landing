@@ -1,0 +1,94 @@
+---
+import Icon from "../../components/Icon.astro";
+
+const spaces = [
+	{ id: "work", label: "Work", icon: "briefcase", tabs: ["Project board", "Design review", "Team calendar", "Release notes"] },
+	{ id: "home", label: "Personal", icon: "home", tabs: ["Weekend plans", "Recipes", "Film list"] },
+	{ id: "read", label: "Reading", icon: "book-open", tabs: ["The history of the web", "Saved essays", "Ladybird newsletter", "Library"] },
+];
+---
+
+<div class="spaces-demo">
+	<div class="sidebar">
+		<div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+		<div class="panels" aria-hidden="true">
+			{spaces.map((space) => (
+				<div class="panel" data-space={space.id}>
+					<p>{space.label}</p>
+					{space.tabs.map((tab, index) => (
+						<span class="tab" style={`--i:${index}`}><i></i>{tab}</span>
+					))}
+				</div>
+			))}
+		</div>
+		<fieldset>
+			<legend class="visually-hidden">Preview a space</legend>
+			{spaces.map((space, index) => (
+				<label title={space.label}>
+					<input type="radio" name="demo-space" value={space.id} checked={index === 0} />
+					<Icon name={space.icon} size={18} />
+					<span class="visually-hidden">{space.label}</span>
+				</label>
+			))}
+		</fieldset>
+	</div>
+	<div class="page" aria-hidden="true">
+		<span class="line title"></span>
+		<span class="line"></span><span class="line"></span><span class="line short"></span>
+		<div class="blocks"><i></i><i></i><i></i></div>
+	</div>
+</div>
+
+<style>
+	.spaces-demo {
+		--space: #5257a8;
+		display: grid;
+		grid-template-columns: minmax(12rem, 0.62fr) 1fr;
+		height: 100%;
+		min-height: 24rem;
+		padding: 7px;
+		border-radius: 18px;
+		background: var(--space);
+		box-shadow: var(--demo-shadow);
+		transition: background-color 500ms var(--ease-out);
+	}
+	.spaces-demo:has([value="home"]:checked) { --space: #a4553f; }
+	.spaces-demo:has([value="read"]:checked) { --space: #39705c; }
+	.sidebar { display: flex; flex-direction: column; min-width: 0; padding: 9px 13px 7px 8px; color: #fff; }
+	.lights { display: flex; gap: 6px; margin-bottom: 1.25rem; }
+	.lights i { width: 10px; height: 10px; border-radius: 50%; background: rgb(255 255 255 / 28%); }
+	.panels { display: grid; flex: 1; }
+	.panel { grid-area: 1 / 1; visibility: hidden; }
+	.panel p { margin: 0 0 0.6rem 0.6rem; font-size: 0.8125rem; font-weight: 600; }
+	.tab { display: flex; align-items: center; gap: 0.6rem; overflow: hidden; padding: 0.55rem 0.6rem; border-radius: 9px; font-size: 0.8125rem; white-space: nowrap; }
+	.tab:first-of-type { background: rgb(255 255 255 / 17%); }
+	.tab i { flex: none; width: 14px; height: 14px; border-radius: 4px; background: rgb(255 255 255 / 45%); }
+	.spaces-demo:has([value="work"]:checked) [data-space="work"],
+	.spaces-demo:has([value="home"]:checked) [data-space="home"],
+	.spaces-demo:has([value="read"]:checked) [data-space="read"] { visibility: visible; }
+	fieldset { display: flex; justify-content: center; gap: 0.25rem; margin: 1rem 0 0; padding: 0; border: 0; }
+	label { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; cursor: pointer; transition: background-color 180ms ease, transform 180ms var(--ease-out); }
+	label:hover { background: rgb(255 255 255 / 11%); }
+	label:active { transform: scale(0.93); }
+	label:has(:checked) { background: rgb(255 255 255 / 21%); }
+	label:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 1px; }
+	input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+	.page { padding: clamp(1.25rem, 3vw, 2.25rem); overflow: hidden; border-radius: 12px; background: #fff; }
+	.line { display: block; height: 8px; margin-bottom: 11px; border-radius: 9px; background: var(--brand-pill); }
+	.line.title { width: 58%; height: 20px; margin-bottom: 24px; background: color-mix(in srgb, var(--space) 24%, #fff); transition: background-color 500ms var(--ease-out); }
+	.line.short { width: 64%; }
+	.blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
+	.blocks i { height: 7rem; border-radius: 10px; background: color-mix(in srgb, var(--space) 12%, #fff); transition: background-color 500ms var(--ease-out); }
+	.blocks i:first-child { grid-column: 1 / -1; }
+	@media (prefers-reduced-motion: no-preference) {
+		.spaces-demo:has([value="work"]:checked) [data-space="work"] .tab,
+		.spaces-demo:has([value="home"]:checked) [data-space="home"] .tab,
+		.spaces-demo:has([value="read"]:checked) [data-space="read"] .tab { animation: tab-in 420ms calc(var(--i) * 45ms) var(--ease-out) both; }
+	}
+	@keyframes tab-in { from { opacity: 0; transform: translateX(16px); } }
+	@media (max-width: 560px) {
+		.spaces-demo { grid-template-columns: 1fr 0.45fr; min-height: 21rem; }
+		.page { padding: 1rem; }
+		.blocks { grid-template-columns: 1fr; }
+	}
+</style>

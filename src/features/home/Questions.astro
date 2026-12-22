@@ -1,0 +1,42 @@
+---
+import Icon from "../../components/Icon.astro";
+import { GITHUB_URL, SITE_LINKS } from "../../config/site";
+---
+
+<section class="section questions" aria-labelledby="questions-title">
+	<h2 class="section-title" id="questions-title" data-reveal>Good to know</h2>
+	<div class="list" data-reveal>
+		<details name="questions">
+			<summary>Is it ready for everyday use?<Icon name="plus" /></summary>
+			<p>Elaris is a public beta, so expect bugs, slow spots and some sites that don’t work properly yet. Keep another browser installed while you try it.</p>
+		</details>
+		<details name="questions">
+			<summary>Which computers does it run on?<Icon name="plus" /></summary>
+			<p>Macs with Apple Silicon running macOS 14.4 or newer, and 64-bit Linux desktops on x86-64 or ARM64. Intel Macs aren’t supported. <a href={SITE_LINKS.downloads}>See all downloads</a>.</p>
+		</details>
+		<details name="questions">
+			<summary>Can I use my extensions?<Icon name="plus" /></summary>
+			<p>Some Firefox extensions work. Support is early and still growing in Ladybird, and extensions don’t run in private windows.</p>
+		</details>
+		<details name="questions">
+			<summary>Is Elaris open source?<Icon name="plus" /></summary>
+			<p>Yes. The browser is written in Rust and licensed under GPL-3.0. You can <a href={GITHUB_URL}>read the code, report a bug or contribute on GitHub</a>.</p>
+		</details>
+	</div>
+</section>
+
+<style>
+	.questions { display: grid; grid-template-columns: 0.6fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
+	details { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
+	details::details-content { height: 0; overflow: clip; opacity: 0; transition: height 380ms var(--ease-out), opacity 240ms ease, content-visibility 380ms allow-discrete; }
+	details[open]::details-content { height: auto; opacity: 1; }
+	summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.35rem 0; font-size: 1.125rem; font-weight: 500; list-style: none; cursor: pointer; }
+	details:first-child summary { padding-top: 0.6rem; }
+	summary::-webkit-details-marker { display: none; }
+	summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+	summary :global(.icon-slot) { color: var(--muted); transition: transform 380ms var(--ease-out); }
+	details[open] summary :global(.icon-slot) { transform: rotate(135deg); }
+	p { max-width: 36rem; margin: 0; padding-bottom: 1.5rem; color: var(--muted); font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
+	a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+	@media (max-width: 800px) { .questions { grid-template-columns: minmax(0, 1fr); } }
+</style>

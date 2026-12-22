@@ -1,0 +1,21 @@
+<div class="split-demo" data-split-demo>
+	<div class="pane article" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i><i></i></div>
+	<div class="divider" aria-hidden="true"></div>
+	<div class="pane notes" aria-hidden="true"><b></b><i></i><i></i><i></i></div>
+	<input type="range" min="0" max="100" value="54" aria-label="Resize the split view preview" />
+</div>
+
+<style>
+	.split-demo { --split: 54%; position: relative; display: flex; height: 13.5rem; padding: 7px; border-radius: 16px; background: #4b4c49; box-shadow: var(--demo-shadow); }
+	.pane { min-width: 0; padding: 1.25rem; overflow: hidden; border-radius: 10px; background: #fff; }
+	.article { flex: 0 0 calc(var(--split) - 7px); }
+	.notes { flex: 1; background: #fff8df; }
+	.divider { display: grid; flex: 0 0 14px; place-items: center; }
+	.divider::after { content: ""; width: 4px; height: 34px; border-radius: 9px; background: rgb(255 255 255 / 48%); transition: height 220ms var(--ease-out), background-color 220ms ease; }
+	.split-demo:hover .divider::after, .split-demo:focus-within .divider::after { height: 60px; background: #fff; }
+	.pane b, .pane i { display: block; height: 7px; margin-bottom: 10px; border-radius: 8px; background: rgb(32 33 31 / 9%); }
+	.pane b { width: 65%; height: 16px; margin-bottom: 18px; background: rgb(32 33 31 / 17%); }
+	.pane i:nth-of-type(3n) { width: 72%; }
+	input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+	.split-demo:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+</style>

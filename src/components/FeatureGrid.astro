@@ -1,19 +1,69 @@
 ---
-const features = [
-	{ title: "Spaces", body: "Keep work and personal tabs apart. Give each space its own theme and search engine.", icon: "M3 7h18v13H3z M6 4h12 M9 7v13" },
-	{ title: "Split View", body: "Open two pages side by side to compare sources or take notes without switching tabs.", icon: "M3 4h18v16H3z M12 4v16" },
-	{ title: "Peek", body: "Preview a link without leaving the page you’re reading or losing your place.", icon: "M15 5V3H3v15h3 M9 8h12v13H9z M12 17l6-6 M13 11h5v5" },
+import Icon from "./Icon.astro";
+import PeekDemo from "../features/home/PeekDemo.astro";
+import SpacesDemo from "../features/home/SpacesDemo.astro";
+import SplitDemo from "../features/home/SplitDemo.astro";
+
+const extras = [
+	{ icon: "layout-sidebar", title: "Vertical tabs", body: "Page titles you can read, however many you open." },
+	{ icon: "pin", title: "Pinned tabs", body: "The sites you use every day stay in reach." },
+	{ icon: "shield-check", title: "Content blocking", body: "Use the bundled lists or add your own filters." },
+	{ icon: "incognito", title: "Private windows", body: "A temporary session that isn’t saved to your history." },
+	{ icon: "puzzle", title: "Firefox extensions", body: "Early support, built on Ladybird’s own work." },
+	{ icon: "palette", title: "Themes", body: "Choose a colour, a fade and a little grain." },
 ];
 ---
 
-<ul class="feature-grid">
-	{features.map((feature, index) => (
-		<li class="feature-card" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
-			<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-				<path d={feature.icon} />
-			</svg>
-			<h3>{feature.title}</h3>
-			<p>{feature.body}</p>
+<div class="features">
+	<article class="feature wide" data-reveal>
+		<div class="copy">
+			<h3>Spaces</h3>
+			<p>Keep work and personal tabs apart. Give each space its own theme and search engine.</p>
+		</div>
+		<SpacesDemo />
+	</article>
+	<article class="feature" data-reveal>
+		<SplitDemo />
+		<div class="copy">
+			<h3>Split View</h3>
+			<p>Open two pages side by side to compare sources or take notes without switching tabs.</p>
+		</div>
+	</article>
+	<article class="feature" data-reveal style="--reveal-delay: 80ms">
+		<PeekDemo />
+		<div class="copy">
+			<h3>Peek</h3>
+			<p>Preview a link without leaving the page you’re reading or losing your place.</p>
+		</div>
+	</article>
+</div>
+
+<ul class="extras">
+	{extras.map((extra, index) => (
+		<li data-reveal style={`--reveal-delay: ${(index % 3) * 60}ms`}>
+			<Icon name={extra.icon} size={22} />
+			<div><h3>{extra.title}</h3><p>{extra.body}</p></div>
 		</li>
 	))}
 </ul>
+
+<style>
+	.features { --demo-shadow: 0 14px 36px rgb(32 33 31 / 11%); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+	.feature { display: flex; flex-direction: column; gap: 1.75rem; padding: clamp(1rem, 2.4vw, 1.75rem); border-radius: 30px; background: var(--brand-pill); }
+	.wide { display: grid; grid-column: 1 / -1; grid-template-columns: 0.52fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); }
+	.wide .copy { align-self: end; }
+	.copy { padding: 0.25rem; }
+	h3 { margin: 0; font-family: "Allo", sans-serif; font-size: 1.75rem; font-weight: 450; letter-spacing: -0.02em; line-height: 1.15; }
+	p { margin: 0.65rem 0 0; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
+	.extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 4vw, 3.5rem); margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; list-style: none; }
+	.extras li { display: flex; gap: 0.9rem; }
+	.extras :global(.icon-slot) { align-self: flex-start; }
+	.extras h3 { font-family: inherit; font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 22px; }
+	.extras p { margin-top: 0.3rem; font-size: 0.9375rem; }
+	@media (max-width: 860px) {
+		.wide { grid-template-columns: 1fr; }
+		.wide .copy { order: 1; }
+		.extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (max-width: 640px) { .features, .extras { grid-template-columns: minmax(0, 1fr); } .wide { grid-column: auto; } .extras { gap: 1.75rem; } }
+</style>

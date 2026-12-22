@@ -1,0 +1,32 @@
+---
+import Icon from "../../components/Icon.astro";
+---
+
+<div class="peek-demo" data-peek-demo>
+	<div class="page">
+		<span class="heading" aria-hidden="true"></span>
+		<i aria-hidden="true"></i><i aria-hidden="true"></i>
+		<button type="button" aria-expanded="false" aria-controls="peek-preview">Peek at this link</button>
+		<i aria-hidden="true"></i><i aria-hidden="true"></i>
+	</div>
+	<div class="preview" id="peek-preview" aria-hidden="true">
+		<div class="bar"><Icon name="globe" size={14} />ladybird.org</div>
+		<div class="art"><Icon name="eye" size={28} /></div>
+	</div>
+</div>
+
+<style>
+	.peek-demo { position: relative; height: 13.5rem; padding: 7px; overflow: hidden; border-radius: 16px; background: #4b4c49; box-shadow: var(--demo-shadow); }
+	.page { height: 100%; padding: 1.25rem; border-radius: 10px; background: #fff; transition: opacity 300ms ease; }
+	.heading, i { display: block; height: 7px; margin-bottom: 10px; border-radius: 8px; background: rgb(32 33 31 / 9%); }
+	.heading { width: 48%; height: 16px; margin-bottom: 18px; background: rgb(32 33 31 / 17%); }
+	i:nth-of-type(2n) { width: 74%; }
+	button { min-height: 32px; margin: 0 0 8px; padding: 0; border: 0; background: none; color: #4a49c9; font: inherit; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+	button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 3px; }
+	.preview { position: absolute; inset: 20px 20px 20px 42%; display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 12px 40px rgb(0 0 0 / 24%); opacity: 0; transform: translateX(-34px) scale(0.72); transform-origin: left center; transition: opacity 180ms ease, transform 420ms var(--ease-out); pointer-events: none; }
+	.peek-demo.is-open .preview { opacity: 1; transform: none; }
+	.peek-demo.is-open .page { opacity: 0.6; }
+	.bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.6rem 0.75rem; color: var(--muted); font-size: 0.75rem; }
+	.art { display: grid; flex: 1; place-items: center; background: #dfe0fb; color: #4a49c9; }
+	@media (max-width: 860px) { .preview { left: 56%; } }
+</style>

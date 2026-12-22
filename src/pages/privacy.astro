@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
 import { CONTACT_EMAIL, SITE_LINKS } from "../config/site";
 
 const updated = "21 December 2026";
@@ -25,6 +26,15 @@ const sections = [
 		],
 	},
 ];
+
+const summary = [
+	{ icon: "web-analytics", title: "Aggregate analytics", body: "We count visits with Vercel, without third-party cookies." },
+	{ icon: "shield-check", title: "No ad trackers", body: "We don’t use advertising trackers or sell your data." },
+	{ icon: "mail", title: "Yours to delete", body: "Email us to see, correct or delete what we hold about you." },
+];
+
+const slug = (title: string) => title.toLowerCase().replaceAll(" ", "-");
+const contents = [...sections.map(({ title }) => title), "Who processes it", "Your rights", "Changes"];
 ---
 
 <BaseLayout title="Privacy policy · Elaris Browser" description="How the Elaris website handles your information.">
@@ -34,25 +44,36 @@ const sections = [
 			<p class="legal-updated">Last updated {updated}</p>
 		</header>
 
+		<ul class="legal-summary">
+			{summary.map((item) => (
+				<li><Icon name={item.icon} size={24} /><h2>{item.title}</h2><p>{item.body}</p></li>
+			))}
+		</ul>
+
+		<div class="legal-layout">
+		<nav class="legal-index" aria-label="On this page" data-section-index>
+			{contents.map((title) => <a href={`#${slug(title)}`}>{title}</a>)}
+		</nav>
 		<div class="legal-body">
 			{sections.map((section) => (
-				<section>
+				<section id={slug(section.title)}>
 					<h2>{section.title}</h2>
 					{section.body.map((paragraph) => <p>{paragraph}</p>)}
 				</section>
 			))}
-			<section>
+			<section id="who-processes-it">
 				<h2>Who processes it</h2>
 				<p>Earlier alpha applications were handled by <a href="https://www.formspark.io/legal/privacy-policy/">Formspark</a>, which received them on our behalf and forwarded them to us. Website analytics are provided by <a href="https://vercel.com/docs/analytics/privacy-policy">Vercel</a>.</p>
 			</section>
-			<section>
+			<section id="your-rights">
 				<h2>Your rights</h2>
 				<p>You can ask to see, correct or delete the information we hold about you by emailing <a href={SITE_LINKS.contact}>{CONTACT_EMAIL}</a>.</p>
 			</section>
-			<section>
+			<section id="changes">
 				<h2>Changes</h2>
 				<p>If we change this policy we'll update the date above.</p>
 			</section>
+		</div>
 		</div>
 	</main>
 </BaseLayout>

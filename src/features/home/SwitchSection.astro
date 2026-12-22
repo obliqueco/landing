@@ -1,0 +1,44 @@
+---
+import planetMark from "../../assets/monotone-planet.svg?url";
+import Icon from "../../components/Icon.astro";
+
+const items = [
+	{ icon: "bookmark", label: "Favourites" },
+	{ icon: "pin", label: "Pinned tabs" },
+	{ icon: "layers", label: "Unpinned tabs" },
+];
+---
+
+<section class="section switch" aria-labelledby="switch-title">
+	<div data-reveal>
+		<h2 class="section-title" id="switch-title">Coming from Arc?</h2>
+		<p>Bring your favourites, folders and tabs with you as bookmarks. Elaris reads Arc’s sidebar and leaves the original untouched.</p>
+		<p class="note">Passwords and signed-in sessions don’t transfer.</p>
+	</div>
+	<div class="transfer" data-reveal aria-hidden="true">
+		<div class="window old"><span></span><span></span><span></span></div>
+		<ul>{items.map((item, index) => <li style={`--i:${index}`}><Icon name={item.icon} size={18} />{item.label}</li>)}</ul>
+		<div class="window new"><img src={planetMark} alt="" /></div>
+	</div>
+</section>
+
+<style>
+	.switch { display: grid; grid-template-columns: 0.8fr 1fr; align-items: center; gap: clamp(2.5rem, 6vw, 5rem); }
+	p { max-width: 27rem; margin: 1.25rem 0 0; color: var(--muted); font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+	.note { margin-top: 0.75rem; font-size: 0.9375rem; }
+	.transfer { position: relative; display: flex; align-items: center; justify-content: space-between; height: 20rem; }
+	.window { width: 36%; height: 15rem; border-radius: 20px; }
+	.old { display: grid; align-content: start; gap: 10px; padding: 1.25rem; border: 1.5px dashed #bfc0b9; }
+	.old span { height: 32px; border-radius: 9px; background: var(--brand-pill); }
+	.new { display: grid; place-items: center; background: var(--brand-pill); }
+	.new img { width: 5.5rem; }
+	ul { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+	li { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.1rem; border-radius: 13px; background: #fff; box-shadow: 0 6px 24px rgb(32 33 31 / 10%); font-size: 0.9375rem; white-space: nowrap; }
+	li:nth-child(1) { margin-right: 22%; }
+	li:nth-child(3) { margin-left: 22%; }
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.js) li { opacity: 0; transform: translateX(-7rem) scale(0.94); transition: transform 1s calc(250ms + var(--i) * 130ms) var(--ease-out), opacity 400ms calc(250ms + var(--i) * 130ms) ease; }
+		:global(html.js) .is-visible li { opacity: 1; transform: none; }
+	}
+	@media (max-width: 800px) { .switch { grid-template-columns: minmax(0, 1fr); } .transfer { height: 16rem; } }
+</style>

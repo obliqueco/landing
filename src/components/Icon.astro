@@ -1,0 +1,19 @@
+---
+/** Lunicons SVGs, inlined at build time. Add more with the lunicons MCP server or CLI. */
+const icons = import.meta.glob<string>("../assets/icons/lunicons/*.svg", { query: "?raw", import: "default", eager: true });
+
+interface Props {
+	name: string;
+	size?: number;
+	stroke?: number;
+}
+
+const { name, size = 20, stroke = 1.75 } = Astro.props;
+const source = icons[`../assets/icons/lunicons/${name}.svg`];
+if (!source) throw new Error(`Unknown icon: ${name}`);
+const svg = source
+	.replace('width="24" height="24"', `width="${size}" height="${size}"`)
+	.replace('stroke-width="2"', `stroke-width="${stroke}"`);
+---
+
+<span class="icon-slot" aria-hidden="true" set:html={svg} />
