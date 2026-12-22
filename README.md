@@ -1,6 +1,16 @@
-# Elaris landing
+# Elaris Browser website
 
-Astro site. `pnpm dev` to run, `pnpm build` to build.
+[![GitHub release downloads](https://img.shields.io/github/downloads/obliqueco/elaris/total)](https://www.elarisbrowser.com/downloads)
+
+Elaris is an independent, open-source browser built on Ladybird. The **public beta** is available for macOS (Apple Silicon) and Linux (x86-64 and ARM64). No invitation is required.
+
+[Download the public beta](https://www.elarisbrowser.com/downloads) · [Installation and feedback guide](docs/public-beta.md) · [Changelog](https://www.elarisbrowser.com/changelog)
+
+## Run the website locally
+
+This repository contains the Astro website. The [browser source](https://github.com/obliqueco/elaris) lives in a separate repository.
+
+Run `pnpm install`, then `pnpm dev` to start the site. Use `pnpm test` to check release selection and `pnpm build` to generate the static site.
 
 ## Source structure
 
@@ -14,11 +24,6 @@ Astro site. `pnpm dev` to run, `pnpm build` to build.
 | `src/config/site.ts` | Shared site URLs and navigation links. |
 
 The client entry point is `src/scripts/site-interactions.ts`. Keep DOM behavior in a focused hook and call it from that entry point. Changelog fetch and display rules live with the changelog feature; collection schemas stay in `src/content.config.ts`.
-
-## Release countdown
-
-The home page counts down to `RELEASE_AT` in `src/config/site.ts`; change it there if the date moves.
-In development, `/?countdown=10` previews the last ten seconds.
 
 ## Changelog (`/changelog`)
 

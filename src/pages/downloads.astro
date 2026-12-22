@@ -1,17 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { RELEASES_URL, SITE_LINKS } from "../config/site";
+import { RELEASES_URL } from "../config/site";
 import ReleaseDownloads from "../features/downloads/ReleaseDownloads.astro";
 import { loadDownloads } from "../features/downloads/releases";
 
 const { stable, beta, unavailable } = await loadDownloads();
 ---
 
-<BaseLayout title="Downloads · Elaris Browser" description="Download Elaris for macOS and Linux.">
+<BaseLayout title="Downloads · Elaris Browser" description="Download the Elaris public beta for macOS and Linux.">
 	<main class="landing downloads-page" id="top">
 		<header class="changelog-intro">
 			<h1 class="hero-title">Download Elaris</h1>
-			<p>An independent browser for macOS and Linux.</p>
+			<p>The public beta is available for macOS and Linux. No invitation required.</p>
 		</header>
 
 		<div class="release-list">
@@ -19,9 +19,9 @@ const { stable, beta, unavailable } = await loadDownloads();
 			{beta && <ReleaseDownloads release={beta} />}
 			{!stable && !beta && (
 				<section class="download-empty" aria-labelledby="download-status">
-					<h2 id="download-status">{unavailable ? "Downloads are temporarily unavailable" : "Public downloads aren’t available yet"}</h2>
-					<p>{unavailable ? "Try again later, or check the official GitHub release page." : "Public builds will appear here once Elaris is released."}</p>
-					<a href={unavailable ? RELEASES_URL : SITE_LINKS.home}>{unavailable ? "Open GitHub Releases" : "See the countdown"}</a>
+					<h2 id="download-status">{unavailable ? "Downloads are temporarily unavailable" : "No complete build found"}</h2>
+					<p>Try again later, or check the official GitHub release page.</p>
+					<a href={RELEASES_URL}>Open GitHub Releases</a>
 				</section>
 			)}
 		</div>
