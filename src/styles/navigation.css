@@ -119,6 +119,12 @@ html.intro-running .brand-mark img { opacity: 0; will-change: transform; }
 	opacity: 0;
 	pointer-events: none;
 	transform-origin: center;
+	transition: opacity 150ms;
+}
+
+.gooey-highlight.is-active { opacity: 1; }
+.gooey-highlight.is-moving {
+	transition: opacity 150ms, transform 320ms var(--ease-out), width 320ms var(--ease-out);
 }
 
 .gooey-highlight span {

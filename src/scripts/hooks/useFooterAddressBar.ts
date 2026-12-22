@@ -29,11 +29,19 @@ export function useFooterAddressBar() {
 		}, TYPE_DELAY_MS);
 	};
 
+	let hovered: HTMLElement | undefined;
+	let focused: HTMLElement | undefined;
+	let active: HTMLElement | undefined;
+	const show = (tab?: HTMLElement) => {
+		if (tab === active) return;
+		active = tab;
+		type(tab?.dataset.path ?? "");
+	};
+
 	for (const tab of tabs) {
-		const show = () => type(tab.dataset.path ?? "");
-		tab.addEventListener("pointerenter", show);
-		tab.addEventListener("focus", show);
-		tab.addEventListener("pointerleave", () => type(""));
-		tab.addEventListener("blur", () => type(""));
+		tab.addEventListener("pointerenter", () => { hovered = tab; show(tab); });
+		tab.addEventListener("focus", () => { focused = tab; show(tab); });
+		tab.addEventListener("pointerleave", () => { hovered = undefined; show(focused); });
+		tab.addEventListener("blur", () => { focused = undefined; show(hovered); });
 	}
 }

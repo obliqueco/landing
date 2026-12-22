@@ -6,8 +6,8 @@ export function useFooterNavigationVisibility() {
 	let footerVisible = false;
 	const updateVisibility = () => header.classList.toggle("is-hidden", footerVisible && window.scrollY > 0);
 
-	new IntersectionObserver(([entry]) => {
-		footerVisible = entry.isIntersecting;
+	new IntersectionObserver((entries) => {
+		footerVisible = entries[entries.length - 1].isIntersecting;
 		updateVisibility();
 	}).observe(footer);
 

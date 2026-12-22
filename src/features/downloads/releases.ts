@@ -43,6 +43,13 @@ function findAsset(assets: ReleaseRecord[], tag: string, name: string) {
 	return { url, bytes: asset.size };
 }
 
+export function isLabeledBeta(input: ReleaseRecord) {
+	if (typeof input.tag_name !== "string" || !/^v0\.\d+\.\d+$/.test(input.tag_name)) return false;
+	const firstLine = typeof input.body === "string" ? input.body.trimStart().split(/\r?\n/, 1)[0] : "";
+	const title = typeof input.name === "string" ? input.name : "";
+	return /\bbeta\b/i.test(`${title} ${firstLine}`);
+}
+
 function readRelease(input: unknown): PublicRelease | null {
 	if (!isRecord(input) || input.draft !== false || input.immutable !== true) return null;
 
@@ -55,12 +62,7 @@ function readRelease(input: unknown): PublicRelease | null {
 	// JavaScript's $ can also match before a trailing newline.
 	if (!match || match[0] !== tag || !Array.isArray(rawAssets)) return null;
 	const beta = match[1] === "0" || match[4] !== undefined;
-	if (input.prerelease !== beta) {
-		if (match[1] !== "0" || match[4] !== undefined || input.prerelease !== false) return null;
-		const firstLine = typeof input.body === "string" ? input.body.trimStart().split(/\r?\n/, 1)[0] : "";
-		const title = typeof input.name === "string" ? input.name : "";
-		if (!/\bbeta\b/i.test(`${title} ${firstLine}`)) return null;
-	}
+	if (input.prerelease !== beta && !(input.prerelease === false && isLabeledBeta(input))) return null;
 
 	const assets = rawAssets.filter(isRecord);
 	const version = tag.slice(1);

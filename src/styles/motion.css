@@ -12,7 +12,7 @@ html.js [data-reveal].is-visible { opacity: 1; filter: none; transform: none; }
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 	html.js [data-reveal] { filter: none; transform: none; }
-	.brand-mark, .site-header nav a {
+	.brand-mark, .brand-mark span, .site-header nav a {
 		animation-name: content-arrive-gentle;
 		animation-duration: 350ms;
 	}

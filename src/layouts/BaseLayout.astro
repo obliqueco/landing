@@ -85,11 +85,6 @@ const structuredData = JSON.stringify({
             content="Elaris Browser, an independent browser built on Ladybird."
         />
         <script type="application/ld+json" set:html={structuredData} />
-        <script is:inline>
-            document.documentElement.classList.add("js");
-            history.scrollRestoration = "manual";
-            scrollTo({ top: 0, left: 0, behavior: "instant" });
-        </script>
         {intro && <IntroBootstrap />}
         <meta name="generator" content={Astro.generator} />
         <meta name="theme-color" content="#f8f8f6" />

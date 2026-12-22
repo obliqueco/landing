@@ -12,23 +12,6 @@ const INTRO = {
 };
 
 const root = document.documentElement;
-const introScrollKeys = new Set([" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
-const introIsActive = () => root.classList.contains("intro-running") || root.classList.contains("intro-nav");
-
-function lockScrollDuringIntro() {
-	window.addEventListener("wheel", (event) => {
-		if (introIsActive()) event.preventDefault();
-	}, { passive: false });
-	window.addEventListener("touchmove", (event) => {
-		if (introIsActive()) event.preventDefault();
-	}, { passive: false });
-	window.addEventListener("keydown", (event) => {
-		if (introIsActive() && introScrollKeys.has(event.key)) event.preventDefault();
-	});
-	window.addEventListener("scroll", () => {
-		if (introIsActive() && window.scrollY !== 0) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-	}, { passive: true });
-}
 
 function transformAt(x: number, y: number, scale: number) {
 	return `translate(${x}px, ${y}px) scale(${scale})`;
@@ -37,7 +20,7 @@ function transformAt(x: number, y: number, scale: number) {
 async function playIntro(icon: HTMLImageElement) {
 	// A failed image decode should not leave the page stuck in its intro state.
 	await icon.decode().catch(() => {});
-	await document.fonts.ready;
+	if (!root.classList.contains("intro-running")) return;
 
 	const probe = Object.assign(document.createElement("div"), {
 		style: "position:fixed;visibility:hidden;width:var(--intro-planet-size)",
@@ -57,6 +40,7 @@ async function playIntro(icon: HTMLImageElement) {
 
 	await enter.finished;
 	await new Promise((resolve) => window.setTimeout(resolve, INTRO.holdMs));
+	if (!root.classList.contains("intro-running")) return;
 
 	const control = { x: dx / 2 + dy * INTRO.arc, y: dy / 2 - dx * INTRO.arc };
 	const ease = cubicBezier(...INTRO.flightEasing);
@@ -95,15 +79,24 @@ async function playIntro(icon: HTMLImageElement) {
 export function useIntroSequence() {
 	if (!root.classList.contains("intro-running")) return;
 
-	lockScrollDuringIntro();
 	const icon = document.querySelector<HTMLImageElement>(".brand-mark img");
 	if (!icon) {
 		root.classList.remove("intro-running");
 		return;
 	}
 
-	void playIntro(icon).catch((error: unknown) => {
-		console.error("The intro animation could not finish.", error);
+	const controller = new AbortController();
+	const skip = () => {
+		controller.abort();
 		root.classList.remove("intro-running", "intro-nav");
+		icon.getAnimations().forEach((animation) => animation.cancel());
+	};
+	for (const event of ["wheel", "touchmove", "keydown", "pointerdown", "pagehide"]) {
+		window.addEventListener(event, skip, { passive: true, signal: controller.signal });
+	}
+	const timeout = window.setTimeout(skip, 3800);
+	void playIntro(icon).catch(skip).finally(() => {
+		window.clearTimeout(timeout);
+		controller.abort();
 	});
 }

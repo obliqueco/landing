@@ -121,7 +121,7 @@
 
 /* Floating navbar steps aside while the footer is on screen. */
 .site-header { transition: opacity 250ms ease, transform 250ms var(--ease-out); }
-.site-header.is-hidden { opacity: 0; transform: translateY(-12px); pointer-events: none; }
+.site-header.is-hidden:not(:focus-within) { opacity: 0; transform: translateY(-12px); pointer-events: none; }
 
 html.js .site-footer[data-reveal] { opacity: 1; filter: none; transform: none; }
 

@@ -2,7 +2,10 @@
 ---
 
 <script is:inline>
-	if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !document.referrer.startsWith(location.origin)) {
-		document.documentElement.classList.add("intro-running");
+	if (!location.hash && performance.getEntriesByType("navigation")[0]?.type === "navigate"
+		&& !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.referrer.startsWith(location.origin + "/")) {
+		const root = document.documentElement;
+		root.classList.add("intro-running");
+		setTimeout(() => root.classList.remove("intro-running", "intro-nav"), 4500);
 	}
 </script>

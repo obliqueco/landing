@@ -36,6 +36,10 @@ export function useCountdown() {
 	const content = hero.querySelector<HTMLElement>("[data-after]");
 	if (!timer || !content) return;
 	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+	if (target > Date.now()) {
+		timer.hidden = false;
+		content.hidden = true;
+	}
 	let started = false;
 
 	const reveal = () => {

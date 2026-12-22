@@ -1,4 +1,5 @@
 import { GITHUB_REPO } from "../../config/site";
+import { isLabeledBeta } from "../../features/downloads/releases";
 import type { Loader } from "astro/loaders";
 
 type GitHubRelease = {
@@ -18,8 +19,6 @@ function isPublishedRelease(release: GitHubRelease): release is GitHubRelease & 
 export const githubReleasesLoader: Loader = {
 	name: "github-releases",
 	load: async ({ store, logger, renderMarkdown, generateDigest }) => {
-		store.clear();
-
 		const headers: Record<string, string> = { Accept: "application/vnd.github+json" };
 		if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
@@ -34,6 +33,7 @@ export const githubReleasesLoader: Loader = {
 			return;
 		}
 
+		store.clear();
 		for (const release of releases.filter(isPublishedRelease)) {
 			const body = release.body ?? "";
 			store.set({
@@ -42,7 +42,7 @@ export const githubReleasesLoader: Loader = {
 					version: release.tag_name.replace(/^v/, ""),
 					date: new Date(release.published_at),
 					title: release.name && release.name !== release.tag_name ? release.name : undefined,
-					prerelease: release.prerelease,
+					prerelease: release.prerelease || isLabeledBeta(release),
 					url: release.html_url,
 				},
 				body,

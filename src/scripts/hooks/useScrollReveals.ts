@@ -1,6 +1,6 @@
 export function useScrollReveals() {
 	const elements = document.querySelectorAll<HTMLElement>("[data-reveal]");
-	if (elements.length === 0) return;
+	if (!elements.length || !window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
 	const root = document.documentElement;
 	const introIsActive = () => root.classList.contains("intro-running") || root.classList.contains("intro-nav");
@@ -17,6 +17,7 @@ export function useScrollReveals() {
 			});
 		}, { rootMargin: "0px 0px -12% 0px" });
 
+		root.classList.add("js");
 		elements.forEach((element) => observer?.observe(element));
 	};
 

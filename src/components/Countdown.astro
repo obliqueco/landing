@@ -1,15 +1,17 @@
 ---
 import { RELEASE_AT, SITE_LINKS } from "../config/site";
 import ArrowIcon from "./ArrowIcon.astro";
+const released = Date.now() >= Date.parse(RELEASE_AT);
+const showTimer = !released || import.meta.env.DEV;
 ---
 
-<section class="hero" aria-labelledby="hero-title" data-release-at={RELEASE_AT}>
-	<div class="hero-countdown" data-before>
+<section class="hero" aria-labelledby="hero-title" data-release-at={showTimer ? RELEASE_AT : undefined}>
+	{showTimer && <div class="hero-countdown" data-before hidden={released}>
 		<div class="countdown" aria-hidden="true">
 			<span data-digit></span><span data-digit></span><i>:</i><span data-digit></span><span data-digit></span><i>:</i><span data-digit></span><span data-digit></span>
 		</div>
-	</div>
-	<div class="hero-content" data-after hidden>
+	</div>}
+	<div class="hero-content" data-after hidden={!released}>
 		<h1 class="hero-title" id="hero-title">The web you know, <span>built on something new.</span></h1>
 		<p>Elaris is an independent, open-source browser for macOS and Linux, powered by Ladybird.</p>
 		<a class="pill-link" href={SITE_LINKS.downloads}>Download Elaris <ArrowIcon /></a>

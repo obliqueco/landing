@@ -14,7 +14,13 @@ import { SITE_LINKS } from "../config/site";
 	<main class="landing" id="top">
 			<Countdown />
 			<div class="browser-showcase" aria-label="Elaris browser screenshot">
-				<img src="/brand/elaris-browser.png" alt="Elaris browser window showing its tab layout and a webpage." />
+				<img
+					src="/brand/elaris-browser.png"
+					srcset="/brand/elaris-browser-720.webp 720w, /brand/elaris-browser-1100.webp 1100w, /brand/elaris-browser-2200.webp 2200w"
+					sizes="(max-width: 760px) calc(100vw - 40px), min(1100px, 100vw - 96px)"
+					width="2342" height="1710" decoding="async"
+					alt="Elaris browser window showing its tab layout and a webpage."
+				/>
 			</div>
 
 			<section class="section" id="about" aria-labelledby="about-title">
