@@ -8,7 +8,7 @@ export const SITE_DESCRIPTION =
 	"Elaris is an independent, open-source web browser built on Ladybird, a web engine written from scratch.";
 
 /** Planned release time. The home page counts down to this. */
-export const RELEASE_AT = "2026-12-22T19:00:00Z";
+export const RELEASE_AT = "2026-12-22T14:00:00Z";
 
 export const SITE_LINKS = {
 	home: "/",

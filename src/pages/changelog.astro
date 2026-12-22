@@ -42,6 +42,7 @@ const entries = mergeChangelogEntries(manual, releases);
 						<div class="prose">
 							{entry.title && <p class="changelog-title">{entry.title}</p>}
 							{Content ? <Content /> : <Fragment set:html={entry.html ?? ""} />}
+							{entry.url && <a href={entry.url}>View release on GitHub</a>}
 						</div>
 					</article>
 				);
