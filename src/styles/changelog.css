@@ -1,5 +1,5 @@
 .changelog-page { --changelog-width: 44rem; }
-.changelog-intro { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: clamp(2rem, 6vh, 4rem) 0 clamp(2rem, 5vh, 3rem); text-align: center; }
+.changelog-intro { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; padding: clamp(4rem, 10vh, 7rem) 0 clamp(3rem, 7vh, 5rem); text-align: center; }
 .changelog-intro .hero-title { font-size: clamp(2.75rem, 6vw, 4.5rem); }
 .changelog-intro p { margin: 0; color: var(--muted); font-size: 1.0625rem; }
 .changelog { width: min(100%, var(--changelog-width)); margin-inline: auto; padding-bottom: var(--section-space); }
@@ -8,7 +8,7 @@
 
 .changelog-entry { padding: 2.5rem 0; border-top: 1px solid var(--line); scroll-margin-top: 6rem; }
 .changelog-entry:first-child { border-top: 0; padding-top: 0; }
-.changelog-entry .prose p { white-space: pre-line; }
+.changelog-entry .prose p { white-space: pre-line; margin-bottom: 1.25rem; line-height: 1.75; }
 .changelog-entry > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1.25rem; }
 .changelog-entry h2 { display: flex; align-items: center; gap: 0.75rem; margin: 0; font-family: "Allo", sans-serif; font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 450; letter-spacing: -0.03em; line-height: 1.1; }
 .changelog-entry h2 a { color: var(--ink); }

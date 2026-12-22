@@ -52,7 +52,7 @@ const size = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1 });
 
 <style>
 	.release-downloads { padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--field-bg); }
-	header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 1rem; margin-bottom: 1rem; }
+	header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem; margin-bottom: 1.75rem; }
 	h2 { margin: 0; font-family: "Allo", sans-serif; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 450; line-height: 1.1; overflow-wrap: anywhere; }
 	.release-channel { display: inline-block; margin: 0 0 0.45rem; border-radius: 999px; background: var(--brand-pill); color: var(--muted); padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 600; }
 	.release-description, .release-details, .asset-details { color: var(--muted); font-size: 0.875rem; }
@@ -61,14 +61,14 @@ const size = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1 });
 	.release-details a, .asset-details a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 	.release-details a, .download-format { display: inline-flex; align-items: center; gap: 0.25rem; }
 	.release-downloads :global(.icon-slot svg) { display: block; width: 0.8rem; height: 0.8rem; }
-	ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.65rem; margin: 0; padding: 0; list-style: none; }
+	ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
 	li { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-field); overflow: hidden; }
-	.installer { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; gap: 0.5rem; padding: 0.75rem; background: var(--paper); color: var(--ink); text-decoration: none; }
+	.installer { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; gap: 0.5rem; padding: 1.125rem 1rem; background: var(--paper); color: var(--ink); text-decoration: none; }
 	.installer:hover { background: var(--brand-pill); }
 	.installer:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
 	.architecture { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.8rem; }
 	.download-format, .asset-details { font-size: 0.8rem; }
-	.asset-details { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem; padding: 0.45rem 0.75rem; border-top: 1px solid var(--line); }
+	.asset-details { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem; padding: 0.75rem 1rem; border-top: 1px solid var(--line); }
 	.other-installers { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.625rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
 	.other-installers > span { display: inline-flex; align-items: center; gap: 0.4rem; }
 	.formats { color: var(--muted); font-size: 0.8125rem; font-weight: 400; }
