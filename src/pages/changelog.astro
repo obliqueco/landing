@@ -3,7 +3,9 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
 import { RELEASES_URL, SITE_LINKS } from "../config/site";
-import { formatChangelogDate, mergeChangelogEntries, type ChangelogEntry } from "../features/changelog/entries";
+import { formatChangelogDate, loadChangelogReleases, mergeChangelogEntries, type ChangelogEntry } from "../features/changelog/entries";
+
+export const prerender = false;
 
 const manual = await Promise.all(
 	(await getCollection("changelog")).map(async (entry): Promise<ChangelogEntry> => {
@@ -12,12 +14,9 @@ const manual = await Promise.all(
 	}),
 );
 
-const releases: ChangelogEntry[] = (await getCollection("releases")).map((entry) => ({
-	...entry.data,
-	html: entry.rendered?.html ?? "",
-}));
-
-const entries = mergeChangelogEntries(manual, releases);
+const releases = await loadChangelogReleases();
+if (releases === null) Astro.response.status = 503;
+const entries = mergeChangelogEntries(manual, releases ?? []);
 ---
 
 <BaseLayout title="Changelog · Elaris Browser" description="What's new in each version of Elaris.">
@@ -28,7 +27,8 @@ const entries = mergeChangelogEntries(manual, releases);
 		</header>
 
 		<div class="changelog">
-			{entries.length === 0 && <p class="changelog-empty">No releases yet. <a href={RELEASES_URL}>Follow releases on GitHub</a>.</p>}
+			{releases === null && <p class="changelog-empty">We couldn’t load the latest notes. <a href={RELEASES_URL}>View releases on GitHub</a>.</p>}
+			{releases !== null && entries.length === 0 && <p class="changelog-empty">No releases yet. <a href={RELEASES_URL}>Follow releases on GitHub</a>.</p>}
 			{entries.map((entry, index) => {
 				const { Content } = entry;
 				return (

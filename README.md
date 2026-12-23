@@ -10,7 +10,7 @@ Elaris is an independent, open-source browser built on Ladybird. The **public be
 
 This repository contains the Astro website. The [browser source](https://github.com/obliqueco/elaris) lives in a separate repository.
 
-Run `pnpm install`, then `pnpm dev` to start the site. Use `pnpm test` to check release selection and `pnpm build` to generate the static site.
+Run `pnpm install`, then `pnpm exec astro dev --background` to start the site. Use `pnpm test` to check release handling and `pnpm build` to generate the Vercel deployment.
 
 ## Source structure
 
@@ -19,18 +19,23 @@ Run `pnpm install`, then `pnpm dev` to start the site. Use `pnpm test` to check 
 | `src/components/` | Shared Astro shell and small visual components. |
 | `src/features/` | Page-specific UI and domain logic, grouped by feature. |
 | `src/scripts/hooks/` | Browser behavior attached to page elements; each initializer exits when its feature is absent. |
-| `src/content/loaders/` | Build-time sources used by Astro content collections. |
+| `src/content/changelog/` | Optional Markdown overrides for release notes. |
 | `src/styles/` | Design tokens and feature styles; `global.css` imports them in cascade order. |
 | `src/config/site.ts` | Shared site URLs and navigation links. |
 
-The client entry point is `src/scripts/site-interactions.ts`. Keep DOM behavior in a focused hook and call it from that entry point. Changelog fetch and display rules live with the changelog feature; collection schemas stay in `src/content.config.ts`.
+The client entry point is `src/scripts/site-interactions.ts`. Keep DOM behavior in a focused hook and call it from that entry point. Collection schemas stay in `src/content.config.ts`.
+
+## Automatic release updates
+
+Publish a GitHub release in `obliqueco/elaris`. Both `/downloads` and `/changelog` read the public release list through `src/features/githubReleases.ts`. There is no deploy hook, dispatch token or site rebuild to manage for new releases or edits.
+
+Deploy the Astro project to Vercel with `pnpm build`, not just the static files in `dist/client`. The Vercel adapter uses incremental static regeneration for the two release pages; the rest of the site stays static. Each page is cached for five minutes. The first visit after expiry can see the previous version while Vercel refreshes that page in the background. If GitHub is unavailable, the route returns 503 so a failed refresh won’t replace a good cached page. With no cached page, visitors get a GitHub Releases link.
 
 ## Changelog (`/changelog`)
 
 Entries come from two sources, merged and sorted newest first:
 
-1. **GitHub Releases** of `obliqueco/elaris` (set in `src/config/site.ts`), fetched at build time.
-   Drafts are skipped. Publish a release and rebuild the site; nothing else to edit.
+1. **GitHub Releases** of `obliqueco/elaris` (set in `src/config/site.ts`). Drafts are skipped, and the release body is rendered as Markdown with raw HTML disabled.
 2. **Manual entries**: add a Markdown file to `src/content/changelog/`, e.g. `0.2.0.md`:
 
    ```md
@@ -47,43 +52,17 @@ Entries come from two sources, merged and sorted newest first:
 
    A manual entry replaces the GitHub release with the same version, so you can rewrite any release's notes.
 
-### Automating rebuilds
-
-The site is static, so new releases appear after a rebuild. `.github/workflows/rebuild-on-release.yml`
-calls a deploy hook (secret `DEPLOY_HOOK_URL`) daily and on demand. For instant updates, add this to a
-workflow in the `elaris` repo, using a token that can access this repo:
-
-```yaml
-on:
-  release:
-    types: [published, edited]
-jobs:
-  notify:
-    runs-on: ubuntu-latest
-    steps:
-      - run: >
-          curl -X POST -H "Authorization: Bearer ${{ secrets.LANDING_DISPATCH_TOKEN }}"
-          -H "Accept: application/vnd.github+json"
-          https://api.github.com/repos/obliqueco/landing/dispatches
-          -d '{"event_type":"release-published"}'
-```
-
-Optional: set `GITHUB_TOKEN` in the build environment to avoid GitHub API rate limits.
-
 ## Public downloads (`/downloads`)
 
-The static build reads the **public** Elaris GitHub Releases list without credentials and
+The server reads the **public** Elaris GitHub Releases list without credentials and
 shows the newest complete immutable release in each channel. Bare `0.x.y` versions and
 explicit `-beta.N` versions are public beta; bare `1.0.0` and later are stable.
 Beta tags must be marked as prereleases on GitHub, except bare `0.x.y` releases
 identified as beta in the title or first line of the release notes.
 Linux `.deb`, `.rpm` and `.tar.gz` files are listed when present. Each version must include the Apple Silicon DMG, x86-64 and ARM64 AppImages, and their
 matching `.sha256` files at the official versioned URLs. Drafts, alpha, canary, and
-incomplete releases have no download links. On API errors the page builds an unavailable
-state rather than guessing download URLs.
-
-The same release-triggered deploy hook above refreshes both the changelog and downloads.
-Binary assets remain on GitHub Releases. Run `pnpm test` for release-selection fixtures.
+incomplete releases have no download links. While a new release is incomplete, the previous
+complete release remains available. Binary assets stay on GitHub Releases.
 
 ## License
 

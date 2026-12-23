@@ -1,4 +1,5 @@
-import { GITHUB_REPO, RELEASES_URL } from "../../config/site.ts";
+import { RELEASES_URL } from "../../config/site.ts";
+import { isLabeledBeta, isPublishedRelease, isRecord, loadPublicReleases } from "../githubReleases.ts";
 
 const PLATFORMS = [
 	{ suffix: "macos-arm64.dmg", name: "macOS", architecture: "Apple Silicon", format: "DMG" },
@@ -36,13 +37,7 @@ export interface PublicRelease {
 	packages: LinuxPackage[];
 }
 
-type ReleaseRecord = Record<string, unknown>;
-
-function isRecord(value: unknown): value is ReleaseRecord {
-	return value !== null && typeof value === "object" && !Array.isArray(value);
-}
-
-function findAsset(assets: ReleaseRecord[], tag: string, name: string) {
+function findAsset(assets: Record<string, unknown>[], tag: string, name: string) {
 	const matching = assets.filter((asset) => asset.name === name);
 	const [asset] = matching;
 	const url = `${RELEASES_URL}/download/${tag}/${name}`;
@@ -55,21 +50,10 @@ function findAsset(assets: ReleaseRecord[], tag: string, name: string) {
 	return { url, bytes: asset.size };
 }
 
-export function isLabeledBeta(input: ReleaseRecord) {
-	if (typeof input.tag_name !== "string" || !/^v0\.\d+\.\d+$/.test(input.tag_name)) return false;
-	const firstLine = typeof input.body === "string" ? input.body.trimStart().split(/\r?\n/, 1)[0] : "";
-	const title = typeof input.name === "string" ? input.name : "";
-	return /\bbeta\b/i.test(`${title} ${firstLine}`);
-}
-
 function readRelease(input: unknown): PublicRelease | null {
-	if (!isRecord(input) || input.draft !== false || input.immutable !== true) return null;
+	if (!isPublishedRelease(input) || input.immutable !== true) return null;
 
 	const { tag_name: tag, published_at: publishedAt, assets: rawAssets } = input;
-	if (typeof tag !== "string" || typeof publishedAt !== "string" || !Number.isFinite(Date.parse(publishedAt))) {
-		return null;
-	}
-
 	const match = RELEASE_TAG.exec(tag);
 	// JavaScript's $ can also match before a trailing newline.
 	if (!match || match[0] !== tag || !Array.isArray(rawAssets)) return null;
@@ -135,19 +119,6 @@ export function selectDownloads(releases: unknown): Record<Channel, PublicReleas
 }
 
 export async function loadDownloads(fetcher: typeof fetch = fetch) {
-	try {
-		// Deliberately unauthenticated: this page can only see the public catalogue.
-		const response = await fetcher(`https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=100`, {
-			headers: { Accept: "application/vnd.github+json" },
-			redirect: "error",
-			signal: AbortSignal.timeout(8_000),
-		});
-		if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
-		const releases: unknown = await response.json();
-		if (!Array.isArray(releases)) throw new Error("GitHub returned an invalid release list");
-		return { ...selectDownloads(releases), unavailable: false };
-	} catch (error) {
-		console.warn("Could not load public Elaris downloads:", error);
-		return { stable: null, beta: null, unavailable: true };
-	}
+	const releases = await loadPublicReleases(fetcher);
+	return { ...selectDownloads(releases), unavailable: releases === null };
 }

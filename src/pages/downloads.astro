@@ -6,7 +6,10 @@ import InstallGuide from "../features/downloads/InstallGuide.astro";
 import PrimaryDownload from "../features/downloads/PrimaryDownload.astro";
 import { loadDownloads } from "../features/downloads/releases";
 
+export const prerender = false;
+
 const { stable, beta, unavailable } = await loadDownloads();
+if (unavailable) Astro.response.status = 503;
 const latest = stable ?? beta;
 ---
 

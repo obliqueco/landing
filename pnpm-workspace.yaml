@@ -1,2 +1,6 @@
+minimumReleaseAgeExclude:
+  - markdown-it@15.2.1
 overrides:
+  '@mapbox/node-pre-gyp>tar@7': ^8.1.12
+  '@vercel/routing-utils>path-to-regexp@6.1.0': 6.3.0
   css-what@7: ^8.1.0

@@ -1,4 +1,9 @@
 import type { render } from "astro:content";
+import MarkdownIt from "markdown-it";
+import { RELEASES_URL } from "../../config/site.ts";
+import { isLabeledBeta, isPublishedRelease, loadPublicReleases } from "../githubReleases.ts";
+
+const markdown = new MarkdownIt({ html: false, linkify: true });
 
 export type ChangelogContent = Awaited<ReturnType<typeof render>>["Content"];
 
@@ -10,6 +15,28 @@ export interface ChangelogEntry {
 	url?: string;
 	html?: string;
 	Content?: ChangelogContent;
+}
+
+function renderNotes(tag: string, body: unknown) {
+	if (typeof body !== "string") return "";
+	const notes = body.trimStart();
+	const heading = notes.split(/\r?\n/, 1)[0].trimEnd();
+	const content = heading === `# ${tag}` ? notes.slice(heading.length).trimStart() : notes;
+	return markdown.render(content.replace(/^## What['’]s changed\s+(?=### )/i, ""));
+}
+
+export async function loadChangelogReleases(fetcher: typeof fetch = fetch): Promise<ChangelogEntry[] | null> {
+	const releases = await loadPublicReleases(fetcher);
+	if (releases === null) return null;
+
+	return releases.filter(isPublishedRelease).map((release) => ({
+		version: release.tag_name.replace(/^v/, ""),
+		date: new Date(release.published_at),
+		title: typeof release.name === "string" && release.name !== release.tag_name ? release.name : undefined,
+		prerelease: release.prerelease || isLabeledBeta(release),
+		url: `${RELEASES_URL}/tag/${encodeURIComponent(release.tag_name)}`,
+		html: renderNotes(release.tag_name, release.body),
+	}));
 }
 
 export function mergeChangelogEntries(manual: ChangelogEntry[], releases: ChangelogEntry[]) {

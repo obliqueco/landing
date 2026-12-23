@@ -1,7 +1,6 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { githubReleasesLoader } from "./content/loaders/githubReleases";
 
 const changelog = defineCollection({
 	loader: glob({ pattern: "**/*.md", base: "./src/content/changelog" }),
@@ -13,6 +12,4 @@ const changelog = defineCollection({
 	}),
 });
 
-const releases = defineCollection({ loader: githubReleasesLoader });
-
-export const collections = { changelog, releases };
+export const collections = { changelog };
