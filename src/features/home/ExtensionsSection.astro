@@ -1,0 +1,130 @@
+---
+import Icon from "../../components/Icon.astro";
+
+const extensions = [
+	{ id: "reader", name: "Reader", icon: "book-open" },
+	{ id: "colours", name: "Colours", icon: "palette" },
+	{ id: "saved", name: "Saved pages", icon: "bookmark" },
+];
+const points = [
+	{ icon: "pin", text: "Pin the ones you use to the toolbar." },
+	{ icon: "layout-sidebar", text: "Keep an extension open beside the page." },
+	{ icon: "incognito", text: "Choose which ones can run in private windows." },
+];
+---
+
+<section class="section extensions" aria-labelledby="extensions-title">
+	<div class="demo" data-reveal>
+		<div class="window" data-rise>
+			<div class="toolbar">
+				<div class="address" aria-hidden="true"><Icon name="globe" size={15} />journal.example</div>
+				<fieldset>
+					<legend class="visually-hidden">Preview an extension</legend>
+					{extensions.map((extension, index) => (
+						<label title={extension.name} style={`--i:${index}`}>
+							<input type="radio" name="demo-extension" value={extension.id} checked={index === 0} />
+							<Icon name={extension.icon} size={18} />
+							<span class="visually-hidden">{extension.name}</span>
+						</label>
+					))}
+				</fieldset>
+			</div>
+			<div class="body" aria-hidden="true">
+				<div class="page">
+					<strong>A slower way to read the web</strong>
+					<i></i><i></i><i></i><i></i>
+					<div class="picture"></div>
+					<i></i><i></i>
+				</div>
+				<div class="panel">
+					{extensions.map((extension) => (
+						<div class="view" data-view={extension.id}>
+							<p>{extension.name}</p>
+							{extension.id === "reader" && <><div class="letters"><span>Aa</span><span>Aa</span><span>Aa</span></div><div class="slider"></div></>}
+							{extension.id === "colours" && <div class="swatches"><b></b><b></b><b></b><b></b><b></b><b></b></div>}
+							{extension.id === "saved" && <ul><li></li><li></li><li></li></ul>}
+						</div>
+					))}
+				</div>
+			</div>
+		</div>
+		<fieldset class="segmented">
+			<legend class="visually-hidden">Where the extension opens</legend>
+			<label><input type="radio" name="demo-extension-place" value="popup" checked />Popup</label>
+			<label><input type="radio" name="demo-extension-place" value="sidebar" />Sidebar</label>
+		</fieldset>
+	</div>
+	<div class="copy" data-reveal>
+		<h2 class="section-title" id="extensions-title">Bring an extension or two.</h2>
+		<p>Elaris can run Firefox extensions, from a quick popup to a full sidebar.</p>
+		<ul>{points.map((point) => <li><Icon name={point.icon} size={20} />{point.text}</li>)}</ul>
+		<p class="note">Support is early, so some extensions won’t work yet.</p>
+	</div>
+</section>
+
+<style>
+	.extensions { display: grid; grid-template-columns: 1.25fr 0.8fr; align-items: center; gap: clamp(2.5rem, 6vw, 5rem); }
+	.copy > p { margin: 1.25rem 0 0; color: var(--muted); font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+	.copy ul { display: grid; gap: 0.9rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+	.copy li { display: flex; gap: 0.8rem; line-height: 1.4; }
+	.copy .note { margin-top: 1.75rem; font-size: 0.9375rem; }
+	.demo { display: grid; justify-items: center; gap: 1.25rem; }
+	.window { width: 100%; padding: 7px; border-radius: 18px; background: #39705c; box-shadow: 0 18px 50px rgb(32 33 31 / 12%); }
+	.toolbar { display: flex; align-items: center; gap: 0.5rem; padding-bottom: 7px; }
+	.address { display: flex; flex: 1; align-items: center; gap: 0.5rem; min-width: 0; height: 38px; padding: 0 0.8rem; border-radius: 11px; background: rgb(255 255 255 / 16%); color: #fff; font-size: 0.875rem; }
+	fieldset:not(.segmented) { display: flex; gap: 2px; margin: 0; padding: 0; border: 0; }
+	.toolbar label { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; color: #fff; cursor: pointer; transition: background-color 180ms ease; }
+	.toolbar label:hover { background: rgb(255 255 255 / 12%); }
+	.toolbar label:has(:checked) { background: rgb(255 255 255 / 24%); }
+	.toolbar label:has(:focus-visible) { outline: 2px solid #fff; outline-offset: -2px; }
+	.toolbar input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+	.body { position: relative; height: 23rem; overflow: hidden; border-radius: 12px; }
+	.page { position: absolute; inset: 0; padding: clamp(1.25rem, 4vw, 2.25rem); overflow: hidden; border-radius: 12px; background: #fff; transition: right 480ms var(--ease-out), background-color 300ms ease; }
+	.page strong { display: block; max-width: 17rem; margin-bottom: 1.5rem; font-family: "Allo", sans-serif; font-size: 1.75rem; font-weight: 450; letter-spacing: -0.02em; line-height: 1.12; }
+	.page i { display: block; height: 8px; margin-bottom: 11px; border-radius: 9px; background: rgb(32 33 31 / 9%); }
+	.page i:nth-of-type(4n) { width: 64%; }
+	.picture { height: 6rem; margin: 1.25rem 0; border-radius: 12px; background: #9cc5b3; transition: background-color 300ms ease; }
+	.panel { position: absolute; inset: 8px 8px calc(100% - 13.5rem) auto; width: 13.5rem; border-radius: 14px; background: #fff; box-shadow: 0 10px 36px rgb(0 0 0 / 20%); transition: inset 480ms var(--ease-out), border-radius 480ms var(--ease-out), box-shadow 300ms ease; }
+	.view { position: absolute; inset: 0; padding: 1rem; visibility: hidden; }
+	.view p { margin: 0 0 1rem; font-size: 0.9375rem; font-weight: 600; }
+	.letters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+	.letters span { display: grid; place-items: center; height: 3.5rem; border-radius: 10px; background: var(--brand-pill); font-family: Georgia, serif; font-size: 1.25rem; }
+	.letters span:first-child { background: #39705c; color: #fff; }
+	.letters span:nth-child(2) { font-family: "DM Sans", sans-serif; }
+	.letters span:nth-child(3) { font-family: ui-monospace, monospace; }
+	.slider { height: 6px; margin-top: 1.75rem; border-radius: 9px; background: linear-gradient(90deg, #39705c 62%, var(--brand-pill) 62%); }
+	.swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+	.swatches b { height: 3.6rem; border-radius: 10px; background: #39705c; }
+	.swatches b:nth-child(2) { background: #d9774f; }
+	.swatches b:nth-child(3) { background: #f0c869; }
+	.swatches b:nth-child(4) { background: #5257a8; }
+	.swatches b:nth-child(5) { background: #dfe0fb; }
+	.swatches b:nth-child(6) { background: #20211f; }
+	.view ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+	.view li { height: 2.5rem; border-radius: 10px; background: linear-gradient(#39705c, #39705c) 10px 50% / 18px 18px no-repeat, linear-gradient(rgb(32 33 31 / 13%), rgb(32 33 31 / 13%)) 38px 50% / 55% 7px no-repeat, var(--brand-pill); }
+
+	.demo:has([value="reader"]:checked) [data-view="reader"],
+	.demo:has([value="colours"]:checked) [data-view="colours"],
+	.demo:has([value="saved"]:checked) [data-view="saved"] { visibility: visible; }
+	.demo:has([value="reader"]:checked) .page { background: #fbf5e6; }
+	.demo:has([value="reader"]:checked) .page strong { font-family: Georgia, serif; font-weight: 400; }
+	.demo:has([value="colours"]:checked) .picture { background: #d9774f; }
+	.demo:has([value="sidebar"]:checked) {
+		.page { right: calc(13.5rem + 7px); }
+		.panel { inset: 0 0 0 auto; border-radius: 12px; box-shadow: none; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.demo:has([value="reader"]:checked) [data-view="reader"],
+		.demo:has([value="colours"]:checked) [data-view="colours"],
+		.demo:has([value="saved"]:checked) [data-view="saved"] { animation: view-in 320ms var(--ease-out) both; }
+		:global(html.js) .demo .toolbar label { scale: 0.5; opacity: 0; transition: background-color 180ms ease, scale 500ms calc(300ms + var(--i) * 90ms) var(--ease-out), opacity 250ms calc(300ms + var(--i) * 90ms) ease; }
+		:global(html.js) .demo.is-visible .toolbar label { scale: none; opacity: 1; }
+	}
+	@keyframes view-in { from { opacity: 0; transform: translateY(6px); } }
+	@media (max-width: 860px) { .extensions { grid-template-columns: minmax(0, 1fr); } .copy { order: -1; } }
+	@media (max-width: 480px) {
+		.panel { width: 10.5rem; }
+		.demo:has([value="sidebar"]:checked) .page { right: calc(10.5rem + 7px); padding: 1rem; }
+		.page strong { font-size: 1.375rem; }
+	}
+</style>

@@ -6,6 +6,7 @@ import { useFooterNavigationVisibility } from "./hooks/useFooterNavigationVisibi
 import { useIntroSequence } from "./hooks/useIntroSequence";
 import { useNavigationHighlight } from "./hooks/useNavigationHighlight";
 import { useDownloads } from "./hooks/useDownloads";
+import { usePassport } from "./hooks/usePassport";
 import { useScrollReveals } from "./hooks/useScrollReveals";
 import { useSectionIndex } from "./hooks/useSectionIndex";
 
@@ -16,6 +17,7 @@ useScrollReveals();
 useFooterNavigationVisibility();
 useFooterAddressBar();
 useFeatureDemos();
+usePassport();
 useDownloads();
 useCopyButtons();
 useSectionIndex();
