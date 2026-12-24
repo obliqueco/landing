@@ -17,6 +17,13 @@ export interface ChangelogEntry {
 	Content?: ChangelogContent;
 }
 
+/** Drops release names that only repeat the version, such as "Elaris v0.2.0 (public beta)". */
+function releaseTitle(name: unknown, version: string) {
+	if (typeof name !== "string") return undefined;
+	const rest = name.trim().replace(/^Elaris\s+/i, "").replace(/\s*\(public beta\)$/i, "").replace(/^v/, "");
+	return rest && rest !== version ? name : undefined;
+}
+
 function renderNotes(tag: string, body: unknown) {
 	if (typeof body !== "string") return "";
 	const notes = body.trimStart();
@@ -32,7 +39,7 @@ export async function loadChangelogReleases(fetcher: typeof fetch = fetch): Prom
 	return releases.filter(isPublishedRelease).map((release) => ({
 		version: release.tag_name.replace(/^v/, ""),
 		date: new Date(release.published_at),
-		title: typeof release.name === "string" && release.name !== release.tag_name ? release.name : undefined,
+		title: releaseTitle(release.name, release.tag_name.replace(/^v/, "")),
 		prerelease: release.prerelease || isLabeledBeta(release),
 		url: `${RELEASES_URL}/tag/${encodeURIComponent(release.tag_name)}`,
 		html: renderNotes(release.tag_name, release.body),

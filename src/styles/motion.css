@@ -9,6 +9,16 @@ html.js [data-reveal] {
 
 html.js [data-reveal].is-visible { opacity: 1; filter: none; transform: none; }
 
+/* Tied to scroll position where the browser supports it; elsewhere the content is simply in place. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		[data-rise] { animation: scroll-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+		.changelog-entry .prose > * { animation: scroll-settle linear both; animation-timeline: view(); animation-range: entry 0px entry 140px; }
+	}
+}
+@keyframes scroll-rise { from { scale: 0.95; translate: 0 32px; } }
+@keyframes scroll-settle { from { opacity: 0.2; translate: 0 14px; } }
+
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 	html.js [data-reveal] { filter: none; transform: none; }

@@ -1,0 +1,55 @@
+/* Elaris's horizontal tabs. Add .is-connected to the strip to curve the active tab into the surface below. */
+.tab-strip {
+	--tab-fill: #fff;
+	--tab-hover: rgb(32 33 31 / 7%);
+	--tab-radius: 11px;
+	--tab-drop: 5px;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	min-width: 0;
+	margin: 0;
+	padding: var(--tab-drop) 0;
+	border: 0;
+}
+.strip-tab {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	min-width: 0;
+	height: 36px;
+	padding: 0 0.8rem;
+	border-radius: var(--tab-radius);
+	color: var(--muted);
+	font-size: 0.875rem;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 200ms ease, color 200ms ease, border-radius 320ms var(--ease-out);
+}
+.strip-tab > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.strip-tab:hover { background: var(--tab-hover); }
+.strip-tab:has(:checked) { z-index: 1; background: var(--tab-fill); color: var(--ink); }
+.strip-tab:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -3px; }
+.strip-tab::before, .strip-tab::after {
+	content: "";
+	position: absolute;
+	bottom: calc(var(--tab-drop) * -1);
+	width: var(--tab-radius);
+	height: var(--tab-radius);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 200ms ease;
+}
+.strip-tab::before { right: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--tab-radius) - 0.5px), var(--tab-fill) var(--tab-radius)); }
+.strip-tab::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent calc(var(--tab-radius) - 0.5px), var(--tab-fill) var(--tab-radius)); }
+.is-connected .strip-tab:has(:checked) { border-radius: var(--tab-radius) var(--tab-radius) 0 0; box-shadow: 0 var(--tab-drop) 0 var(--tab-fill); }
+.is-connected .strip-tab:has(:checked)::before, .is-connected .strip-tab:has(:checked)::after { opacity: 1; }
+
+.segmented { display: flex; margin: 0; padding: 4px; border: 0; border-radius: 999px; background: var(--brand-pill); }
+.segmented label { position: relative; display: flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0 1.1rem; border-radius: 999px; color: var(--muted); font-size: 0.9375rem; cursor: pointer; transition: background-color 220ms ease, color 220ms ease; }
+.segmented label:hover { color: var(--ink); }
+.segmented label:has(:checked) { background: #fff; color: var(--ink); }
+.segmented label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.segmented input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+@media (max-width: 760px) { .segmented label { padding-inline: 0.7rem; font-size: 0.875rem; } }

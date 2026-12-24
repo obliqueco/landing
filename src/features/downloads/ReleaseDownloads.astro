@@ -32,15 +32,21 @@ const systems = release.downloads.map((download) => ({
 		<p>{release.channel === "stable" ? "Stable" : "Public beta"}, released <time datetime={release.publishedAt}>{date.format(new Date(release.publishedAt))}</time>. <a href={`${SITE_LINKS.changelog}#v${release.version}`}>See what’s new</a></p>
 	</header>
 	<div class="systems">
-		{systems.map((system) => (
-			<div class="system">
-				<div class="name">
-					<Icon name={system.name === "macOS" ? "brand-apple" : "brand-linux"} size={28} stroke={1.5} />
-					<div><h3>{system.name}</h3><p>{system.architecture}</p></div>
-				</div>
-				<ul>
-					{system.files.map((file) => (
-						<li>
+		<fieldset class="tab-strip is-connected">
+			<legend class="visually-hidden">Choose your system</legend>
+			{systems.map((system, index) => (
+				<label class="strip-tab">
+					<input type="radio" name={`${release.channel}-system`} value={index} data-system={`${system.name}-${system.architecture}`} checked={index === 0} />
+					<Icon name={system.name === "macOS" ? "brand-apple" : "brand-linux"} size={18} />
+					<span><b>{system.name}</b> {system.architecture}</span>
+				</label>
+			))}
+		</fieldset>
+		<div class="panels">
+			{systems.map((system, index) => (
+				<ul data-panel={index} aria-label={`${system.name}, ${system.architecture}`}>
+					{system.files.map((file, row) => (
+						<li style={`--i:${row}`}>
 							<a class="file" href={file.url} data-download={guide[file.format]} aria-label={`Download ${file.format} for ${system.name}, ${system.architecture}`}>
 								<strong>{file.format}</strong>
 								<span class="suits">{suits[file.format]}</span>
@@ -51,30 +57,33 @@ const systems = release.downloads.map((download) => ({
 						</li>
 					))}
 				</ul>
-			</div>
-		))}
+			))}
+		</div>
 	</div>
 	<a class="github" href={release.notesUrl}>View this release on GitHub <ArrowIcon /></a>
 </section>
 
 <style>
 	header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 1.5rem; }
-	h2, h3 { margin: 0; font-family: "Allo", sans-serif; font-weight: 450; letter-spacing: -0.02em; line-height: 1.15; }
+	h2 { margin: 0; font-family: "Allo", sans-serif; font-weight: 450; letter-spacing: -0.02em; line-height: 1.15; }
 	h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); overflow-wrap: anywhere; }
-	h3 { font-size: 1.5rem; }
 	p { margin: 0; color: var(--muted); }
 	header a, .checksum { text-decoration: underline; text-decoration-color: #b4b5ae; text-underline-offset: 3px; }
 	header a { color: var(--ink); }
 	header a:hover, .checksum:hover { text-decoration-color: currentColor; }
-	.systems { padding: 0 clamp(1rem, 3vw, 2rem); border-radius: 30px; background: #fff; }
-	.system { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem 0; }
-	.system + .system { border-top: 1px solid var(--line); }
-	.name { display: flex; gap: 0.9rem; padding-top: 0.6rem; }
-	.name > :global(.icon-slot) { align-self: flex-start; }
-	.name p { margin-top: 0.15rem; }
+	.systems { overflow: hidden; border-radius: 26px; background: #e3e3e0; }
+	.tab-strip { --tab-radius: 14px; --tab-drop: 0px; padding: 8px 22px 0; }
+	.strip-tab { height: 48px; padding: 0 1.15rem; font-size: 0.9375rem; }
+	.strip-tab b { font-weight: 600; }
+	.panels { padding: clamp(0.5rem, 1.5vw, 0.9rem); padding-right: clamp(1rem, 2.5vw, 1.75rem); background: #fff; }
+	[data-panel] { display: none; }
+	.systems:has([value="0"]:checked) [data-panel="0"],
+	.systems:has([value="1"]:checked) [data-panel="1"],
+	.systems:has([value="2"]:checked) [data-panel="2"] { display: block; }
+	@media (prefers-reduced-motion: no-preference) { li { animation: content-arrive 420ms calc(var(--i) * 45ms) var(--ease-out) both; } }
 	ul { margin: 0; padding: 0; list-style: none; }
 	li { display: flex; align-items: center; gap: 0.75rem; }
-	.file { display: grid; flex: 1; grid-template-columns: 6rem minmax(0, 1fr) auto auto; align-items: center; gap: 1rem; min-height: 52px; padding: 0 1rem; border-radius: 14px; color: var(--ink); transition: background-color 160ms ease; }
+	.file { display: grid; flex: 1; grid-template-columns: 7rem minmax(0, 1fr) auto auto; align-items: center; gap: 1rem; min-height: 60px; padding: 0 1rem; border-radius: 14px; color: var(--ink); transition: background-color 160ms ease; }
 	.file:hover { background: var(--brand-pill); }
 	.file:focus-visible, .checksum:focus-visible, .github:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 	.file strong { font-weight: 600; }
@@ -86,7 +95,9 @@ const systems = release.downloads.map((download) => ({
 	.github { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.25rem; color: var(--ink); font-weight: 500; }
 	.github:hover { text-decoration: underline; text-underline-offset: 3px; }
 	@media (max-width: 760px) {
-		.system { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+		.tab-strip { gap: 0; padding-inline: 14px; }
+		.strip-tab { flex: 1 1 auto; justify-content: center; padding-inline: 0.4rem; font-size: 0.8125rem; }
+		.strip-tab b { display: none; }
 		.file { grid-template-columns: minmax(0, 1fr) auto auto; min-height: 60px; padding-inline: 0.5rem; column-gap: 0.75rem; row-gap: 0; }
 		.suits { grid-area: 2 / 1; align-self: start; }
 		.file strong { align-self: end; }

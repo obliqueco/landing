@@ -27,16 +27,27 @@ const entries = mergeChangelogEntries(manual, releases ?? []);
 		</header>
 
 		<div class="changelog">
+			{entries.length > 1 && (
+				<nav class="changelog-index" aria-label="Versions" data-section-index>
+					{entries.map((entry) => (
+						<a href={`#v${entry.version}`}>
+							<strong>{entry.version}</strong>
+							<time datetime={entry.date.toISOString()}>{formatChangelogDate(entry.date)}</time>
+						</a>
+					))}
+				</nav>
+			)}
+			<div class="changelog-entries">
 			{releases === null && <p class="changelog-empty">We couldn’t load the latest notes. <a href={RELEASES_URL}>View releases on GitHub</a>.</p>}
 			{releases !== null && entries.length === 0 && <p class="changelog-empty">No releases yet. <a href={RELEASES_URL}>Follow releases on GitHub</a>.</p>}
 			{entries.map((entry, index) => {
 				const { Content } = entry;
 				return (
-					<article class:list={["changelog-entry", index === 0 && "is-latest"]} id={`v${entry.version}`} data-reveal>
-						<header class="changelog-cover">
+					<article class:list={["changelog-entry", index === 0 && "is-latest"]} id={`v${entry.version}`}>
+						<header class="changelog-cover" data-reveal>
 							<p class="changelog-meta">
 								<time datetime={entry.date.toISOString()}>{formatChangelogDate(entry.date)}</time>
-								{entry.prerelease && <span>Pre-release</span>}
+								{entry.prerelease && <span>Public beta</span>}
 							</p>
 							<h2><a href={`#v${entry.version}`}>{entry.version}</a></h2>
 							{entry.title && <p class="changelog-title">{entry.title}</p>}
@@ -51,6 +62,7 @@ const entries = mergeChangelogEntries(manual, releases ?? []);
 					</article>
 				);
 			})}
+			</div>
 		</div>
 	</main>
 </BaseLayout>

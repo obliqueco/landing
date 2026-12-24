@@ -65,7 +65,7 @@ const guides: { platform: string; icon?: string; requirements: string; steps: St
 <section class="install" id="install" aria-labelledby="install-title" data-reveal>
 	<div class="top">
 		<h2 class="section-title" id="install-title">Get set up</h2>
-		<fieldset>
+		<fieldset class="segmented">
 			<legend class="visually-hidden">Installation guide</legend>
 			{guides.map((guide, index) => (
 				<label>
@@ -109,20 +109,16 @@ const guides: { platform: string; icon?: string; requirements: string; steps: St
 <style>
 	.install { margin-top: var(--section-space); scroll-margin-top: 7rem; }
 	.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; margin-bottom: 2.5rem; }
-	fieldset { display: flex; margin: 0; padding: 4px; border: 0; border-radius: 999px; background: var(--brand-pill); }
-	label { position: relative; display: flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0 1.1rem; border-radius: 999px; color: var(--muted); font-size: 0.9375rem; cursor: pointer; transition: background-color 220ms ease, color 220ms ease; }
-	label:hover { color: var(--ink); }
-	label:has(:checked) { background: #fff; color: var(--ink); }
-	label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
-	input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 	.guide { display: none; }
 	.install:has([value="macOS"]:checked) [data-guide="macOS"],
 	.install:has([value="Ubuntu"]:checked) [data-guide="Ubuntu"],
 	.install:has([value="Fedora"]:checked) [data-guide="Fedora"],
 	.install:has([value="AppImage"]:checked) [data-guide="AppImage"] { display: block; }
-	ol { display: grid; gap: 1.75rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
-	li { display: grid; grid-template-columns: 34px minmax(0, 0.8fr) minmax(0, 1fr); align-items: center; gap: 0.75rem 1.25rem; counter-increment: step; }
-	li::before { content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 0.9375rem; font-weight: 500; }
+	ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+	li { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem; border-radius: 24px; background: var(--brand-pill); counter-increment: step; }
+	li::before { content: counter(step); font-family: "Allo", sans-serif; font-size: 2.5rem; line-height: 1; }
+	li .command { align-items: flex-start; margin-top: auto; background: #fff; }
+	li code { padding-block: 0.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 	h3 { margin: 0; font-size: 1.125rem; font-weight: 600; }
 	p { margin: 0.2rem 0 0; color: var(--muted); line-height: 1.5; text-wrap: pretty; }
 	.command { display: flex; align-items: center; gap: 0.25rem; min-width: 0; padding: 0.3rem 0.3rem 0.3rem 0.9rem; border-radius: 12px; background: var(--brand-pill); }
@@ -154,10 +150,7 @@ const guides: { platform: string; icon?: string; requirements: string; steps: St
 		.guide li:nth-child(3) { animation-delay: 120ms; }
 	}
 	@media (max-width: 760px) {
-		li { grid-template-columns: 34px minmax(0, 1fr); align-items: start; }
-		.guide .command { grid-column: 2; }
-		details .command { grid-column: auto; }
-		label { padding-inline: 0.7rem; font-size: 0.875rem; }
+		ol { grid-template-columns: minmax(0, 1fr); }
 		.feedback { flex-direction: column; align-items: flex-start; }
 	}
 </style>

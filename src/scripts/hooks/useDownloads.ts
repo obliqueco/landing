@@ -10,12 +10,20 @@ export function useDownloads() {
 		if (input) input.checked = true;
 	};
 	const root = document.documentElement;
+	const showSystem = () => {
+		for (const input of document.querySelectorAll<HTMLInputElement>("input[data-system]")) {
+			if (input.dataset.system === root.dataset.platform) input.checked = true;
+		}
+	};
+	showSystem();
 	if (root.dataset.platform?.startsWith("Linux")) {
 		showGuide("AppImage");
 		// Chromium reports x86-64 in the user agent on every Linux machine, so ask for the real architecture.
 		const { userAgentData } = navigator as Navigator & { userAgentData?: UserAgentData };
 		userAgentData?.getHighEntropyValues(["architecture"]).then(({ architecture }) => {
-			if (architecture === "arm") root.dataset.platform = "Linux-ARM64";
+			if (architecture !== "arm") return;
+			root.dataset.platform = "Linux-ARM64";
+			showSystem();
 		}).catch(() => {});
 	}
 
