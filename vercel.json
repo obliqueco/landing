@@ -1,0 +1,15 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "script-src 'self' 'sha256-ATHKZ28YtFuGGUAJsFFtQwC+s1IVVUggQP+lXYF4/4o=' 'sha256-PjnmjDE4PfmCQPY0ZNZDtV59FugLRvpcS8CaxGHZkik='; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+        },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}

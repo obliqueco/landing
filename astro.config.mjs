@@ -12,6 +12,9 @@ export default defineConfig({
   redirects: { '/alpha': '/' },
   integrations: [sitemap()],
   vite: {
+    build: {
+      assetsInlineLimit: (file) => file.endsWith('.js') ? false : undefined
+    },
     plugins: [tailwindcss()]
   }
 });
