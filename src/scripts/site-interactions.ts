@@ -1,6 +1,5 @@
 import { useCopyButtons } from "./hooks/useCopyButtons";
 import { useCountdown } from "./hooks/useCountdown";
-import { useFeatureDemos } from "./hooks/useFeatureDemos";
 import { useFooterAddressBar } from "./hooks/useFooterAddressBar";
 import { useFooterNavigationVisibility } from "./hooks/useFooterNavigationVisibility";
 import { useIntroSequence } from "./hooks/useIntroSequence";
@@ -16,7 +15,6 @@ useNavigationHighlight();
 useScrollReveals();
 useFooterNavigationVisibility();
 useFooterAddressBar();
-useFeatureDemos();
 usePassport();
 useDownloads();
 useCopyButtons();

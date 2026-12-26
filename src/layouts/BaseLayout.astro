@@ -100,7 +100,12 @@ const structuredData = JSON.stringify({
         <SiteNav />
         <slot />
         <SiteFooter />
-        <Analytics />
+        <Analytics
+            scriptSrc={import.meta.env.PROD ? "/_vercel/insights/script.js" : undefined}
+            viewEndpoint="/_vercel/insights/view"
+            eventEndpoint="/_vercel/insights/event"
+            sessionEndpoint="/_vercel/insights/session"
+        />
         <script src="../scripts/site-interactions.ts"></script>
     </body>
 </html>
