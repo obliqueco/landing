@@ -5,6 +5,26 @@ import { isLabeledBeta, isPublishedRelease, loadPublicReleases } from "../github
 
 const markdown = new MarkdownIt({ html: false, linkify: true });
 
+markdown.core.ruler.before("inline", "release_alerts", ({ tokens, Token }) => {
+	for (const [index, quote] of tokens.entries()) {
+		if (quote.type !== "blockquote_open" || tokens[index + 1]?.type !== "paragraph_open") continue;
+		const first = tokens[index + 2];
+		const marker = /^\[!(note|info|tip|important|warning|caution|error)\][ \t]*(?:\n|$)/i.exec(first.content);
+		if (!marker) continue;
+
+		const kind = marker[1].toLowerCase();
+		quote.attrSet("class", `markdown-alert markdown-alert-${kind}`);
+		first.content = first.content.slice(marker[0].length);
+		if (first.content) {
+			const title = new Token("inline", "", 0);
+			title.children = [];
+			tokens.splice(index + 1, 0, new Token("paragraph_open", "p", 1), title, new Token("paragraph_close", "p", -1));
+		}
+		tokens[index + 1].attrSet("class", "markdown-alert-title");
+		tokens[index + 2].content = kind[0].toUpperCase() + kind.slice(1);
+	}
+});
+
 export type ChangelogContent = Awaited<ReturnType<typeof render>>["Content"];
 
 export interface ChangelogEntry {
