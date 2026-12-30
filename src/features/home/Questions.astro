@@ -1,10 +1,14 @@
 ---
+import ArrowIcon from "../../components/ArrowIcon.astro";
 import Icon from "../../components/Icon.astro";
 import { GITHUB_URL, SITE_LINKS } from "../../config/site";
 ---
 
 <section class="section questions" aria-labelledby="questions-title">
-	<h2 class="section-title" id="questions-title" data-reveal>Good to know</h2>
+	<div data-reveal>
+		<h2 class="section-title" id="questions-title">Good to know</h2>
+		<a class="pill-link" href={SITE_LINKS.discord}>Join the Discord <ArrowIcon /></a>
+	</div>
 	<div class="list" data-reveal>
 		<details name="questions">
 			<summary>Is it ready for everyday use?<Icon name="plus" /></summary>
@@ -37,6 +41,9 @@ import { GITHUB_URL, SITE_LINKS } from "../../config/site";
 	summary :global(.icon-slot) { color: var(--muted); transition: transform 380ms var(--ease-out); }
 	details[open] summary :global(.icon-slot) { transform: rotate(135deg); }
 	p { max-width: 36rem; margin: 0; padding-bottom: 1.5rem; color: var(--muted); font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
-	a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+	.pill-link { margin-top: 1.25rem; }
+	.pill-link :global(.icon-slot) { display: inline-flex; width: 1em; }
+	.pill-link :global(svg) { width: 100%; height: auto; }
+	p a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 	@media (max-width: 800px) { .questions { grid-template-columns: minmax(0, 1fr); } }
 </style>

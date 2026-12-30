@@ -30,6 +30,7 @@
 .site-header nav a:nth-of-type(2) { animation-delay: 160ms; }
 .site-header nav a:nth-of-type(3) { animation-delay: 230ms; }
 .site-header nav a:nth-of-type(4) { animation-delay: 300ms; }
+.site-header nav a:nth-of-type(5) { animation-delay: 370ms; }
 
 /* Opening sequence: icon flight (intro-running) -> navbar build (intro-nav) -> page content (intro-complete).
    The real navbar icon is the thing that flies, so there is no handoff to snap. */
@@ -155,6 +156,10 @@ html.intro-running .brand-mark img { opacity: 0; will-change: transform; }
 	.brand-mark img { width: 1.25rem; height: 1.25rem; }
 	.site-header nav { gap: 0.75rem; padding-left: 0; }
 	.site-header nav a { font-size: 0.75rem; }
+}
+
+@media (max-width: 480px) {
+	.site-header nav a[href^="https://discord.gg/"] { display: none; }
 }
 
 @media (max-width: 380px) {

@@ -17,6 +17,7 @@ export const SITE_LINKS = {
 	downloads: "/downloads",
 	privacy: "/privacy",
 	github: GITHUB_URL,
+	discord: "https://discord.gg/2ETMabp27s",
 	contact: `mailto:${CONTACT_EMAIL}`,
 	social: "https://x.com/theo_slat",
 } as const;
@@ -26,6 +27,7 @@ export const NAV_LINKS = [
 	{ label: "Downloads", href: SITE_LINKS.downloads },
 	{ label: "Changelog", href: SITE_LINKS.changelog },
 	{ label: "GitHub", href: SITE_LINKS.github },
+	{ label: "Discord", href: SITE_LINKS.discord },
 ];
 
 export const FOOTER_WORDMARK = "elaris";
@@ -37,6 +39,7 @@ export const FOOTER_TABS = [
 	{ label: "Downloads", href: SITE_LINKS.downloads, path: "/downloads" },
 	{ label: "Changelog", href: SITE_LINKS.changelog, path: "/changelog" },
 	{ label: "GitHub", href: SITE_LINKS.github, path: `github.com/${GITHUB_REPO}`, external: true },
+	{ label: "Discord", href: SITE_LINKS.discord, path: SITE_LINKS.discord.replace("https://", ""), external: true },
 	{ label: "X", href: SITE_LINKS.social, path: "x.com/theo_slat", external: true },
 	{ label: "Privacy", href: SITE_LINKS.privacy, path: "/privacy" },
 ];
